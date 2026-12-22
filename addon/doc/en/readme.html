@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Accessibility Auditor</title></head>
+<body>
+<h1>Accessibility Auditor 1.0</h1>
+<p>Author: Selçuk Uçar &lt;info@selcukucar.com&gt;</p>
+<p>Audits web pages using the accessibility information NVDA actually receives from the browser. Issues are listed with WCAG success criterion, severity, location, code locator and a suggested fix. The add-on also builds an inventory of all elements on the page, compares results with previous scans, and exports HTML reports, CSV files and text ready to paste into your issue tracker. Everything is processed locally by rules; no artificial intelligence service is used and nothing is sent anywhere, so the same page always gives the same result.</p>
+
+<h2>Gestures</h2>
+<p>All gestures can be changed in NVDA menu, Preferences, Input gestures, "Accessibility Auditor" category.</p>
+<table>
+<thead><tr><th scope="col">Gesture</th><th scope="col">Action</th></tr></thead>
+<tbody>
+<tr><td>NVDA+Shift+A</td><td>Audit the page and open the results dialog</td></tr>
+<tr><td>NVDA+Ctrl+Shift+A</td><td>Reopen the results dialog (selection is kept)</td></tr>
+<tr><td>NVDA+Shift+Page Down</td><td>Go to the next finding on the page</td></tr>
+<tr><td>NVDA+Shift+Page Up</td><td>Go to the previous finding on the page</td></tr>
+<tr><td>NVDA+Shift+N</td><td>Add a finding manually for the current element</td></tr>
+<tr><td>NVDA+Ctrl+Shift+C</td><td>Copy the last visited finding as ticket text</td></tr>
+<tr><td>NVDA+Shift+M</td><td>Turn live monitoring on or off</td></tr>
+</tbody>
+</table>
+
+<h2>Suggested workflow</h2>
+<ol>
+<li>Press NVDA+Shift+A on a page. NVDA reads a summary and the results dialog opens.</li>
+<li>Close the dialog and move between findings on the page with NVDA+Shift+Page Down. NVDA announces the number, severity and title of each finding, then reads the element.</li>
+<li>On a finding you want to log, press NVDA+Ctrl+Shift+C and paste the text into Jira or Azure DevOps.</li>
+<li>When you find a problem the automatic check missed, press NVDA+Shift+N on that element to add a finding manually.</li>
+<li>Open inventories such as Images, Buttons and Links from the View list to judge whether names really describe their purpose.</li>
+<li>Audit the other pages of the flow; they are collected in the same session. Finally save an HTML report or CSV.</li>
+</ol>
+
+<h2>Results dialog</h2>
+<ul>
+<li><strong>Page:</strong> switch between pages in the session.</li>
+<li><strong>View:</strong> Findings, or an element inventory: Headings, Landmarks, Links, Buttons, Form fields, Images, Tables, Frames, Widgets (sliders, tabs, trees, dialogs, radio buttons), Clickable elements without a role.</li>
+<li><strong>Filter:</strong> severity, manually added, live monitoring, new or fixed findings.</li>
+<li><strong>Go to element (Enter):</strong> the dialog is hidden and NVDA moves to the element. NVDA+Ctrl+Shift+A brings it back with the same selection.</li>
+<li><strong>Copy to clipboard:</strong> copies the finding (or inventory element) as ticket text.</li>
+<li><strong>Ignore:</strong> marks false positives; remembered per site and excluded from reports. "Show ignored findings" lists them again.</li>
+<li><strong>Delete:</strong> deletes a manually added finding.</li>
+<li><strong>HTML report / Export CSV:</strong> saves the whole session to the reports folder.</li>
+<li><strong>New session:</strong> clears the session after a confirmation.</li>
+<li><strong>Manual checklist:</strong> opens the guided checklist for the selected page (see below).</li>
+</ul>
+
+<h2>Automatic checks</h2>
+<ul>
+<li>Page: title (2.4.2), missing or wrong page language (3.1.1)</li>
+<li>Images: missing, file-name-like, generic or very long alt text (1.1.1). An image that is the only content of a link without a name is reported once, with the link. When the browser adds its own automatic image description (Edge), the finding says so: that text does not come from the page and not every user has it.</li>
+<li>Links: no name, unclear text, same text with different targets, links used as buttons (2.4.4, 4.1.2)</li>
+<li>Buttons: no name, names that do not describe the purpose such as "X" (2.4.6, 4.1.2)</li>
+<li>Form fields: no label, label only from placeholder, duplicate labels (1.3.1, 2.4.6, 3.3.2, 4.1.2)</li>
+<li>Headings: none, no H1, empty, skipped levels (1.3.1, 2.4.6)</li>
+<li>Landmarks: none, no main, repeated landmarks without labels (1.3.1, 2.4.1)</li>
+<li>Data tables without header cells (1.3.1), frames without titles (4.1.2)</li>
+<li>Clickable elements without a role, i.e. custom controls (4.1.2; 2.1.1 if not keyboard focusable)</li>
+<li>Consent text without a checkbox (1.3.1, 4.1.2)</li>
+<li>Search fields outside a form: Enter may not search (usability)</li>
+<li>Search fields whose name does not say they are for searching, e.g. a campaign text used as placeholder (2.4.6)</li>
+<li>Menu buttons and popups that do not report their open/closed state (aria-expanded) (4.1.2)</li>
+<li>Sliders, spin buttons, progress bars, trees, tabs and dialogs (including date picker dialogs) without a name (4.1.2)</li>
+<li>Sliders and spin buttons that do not report their current value (4.1.2). Chromium browsers (Edge, Chrome) fill in a default value, so there the problem shows up only in live monitoring, when arrow keys do not change the value.</li>
+<li>Tab lists where no tab is marked as selected (4.1.2)</li>
+<li>Tree branches with sub-items that do not report expanded/collapsed (4.1.2)</li>
+<li>Radio buttons that are not inside a named group (fieldset/legend or radiogroup) (1.3.1)</li>
+<li>Empty table header cells (1.3.1)</li>
+<li>Carousels and slideshows without a pause or stop button (2.2.2, minor: check whether it moves on its own)</li>
+<li>Accessible names that do not contain the visible text, e.g. a button showing "Send" named "Submit form" (2.5.3)</li>
+<li>Names that look like developer identifiers such as "add-icon", "conceptImage" or "Open Chatbot Button Icon" (1.1.1, 2.4.6, 4.1.2)</li>
+<li>English labels on pages in other languages (3.1.2)</li>
+</ul>
+<h3>Grouping repeated findings</h3>
+<p>When the same rule fires at least three times on elements with the same class or the same name pattern (or on similar elements without a class spread over several sections), the findings are merged into one, for example "Clickable element without a role — 75 elements, &lt;div class="product-item-fav-button"&gt;". Go to element moves to the first one; all elements are listed in the report under "Show all" and in the inventory. Grouping can be turned off in the settings.</p>
+<p>Automatic checks catch only part of the issues. Also apply the manual checklist at the end of the report.</p>
+
+<h2>Manual checklist</h2>
+<p>The "Manual checklist" button in the results dialog presents 31 WCAG 2.2 A/AA criteria that cannot be checked automatically (contrast, focus visibility, captions, time limits, error prevention…), each with "How to test" guidance. Mark each item Not tested / Pass / Fail / Not applicable and add a note. Failed items automatically become findings and go into CSV and ticket text; all results appear per page in the HTML report. The "To be checked manually" section at the end lists only items never tested.</p>
+
+<h2>Accessibility score</h2>
+<p>Each scan computes a 0-100 score for the page and announces it with the previous score. Each issue lowers the score by its severity weight (critical 8, serious 4, moderate 1.5, minor 0.5), and repeated occurrences lower it a little more. The score helps to follow progress; it is not a measure of WCAG conformance.</p>
+
+<h2>Live monitoring</h2>
+<p>Turn it on with NVDA+Shift+M and use the page as usual. The add-on observes Enter, Space, Escape, Tab and the arrow keys without blocking them and, after a configurable delay for Enter and Space (3 seconds by default), compares the page with its state before the key press:</p>
+<ul>
+<li><strong>Key had no effect:</strong> Enter or Space was pressed on a field, button or link, but the page, content, focus and element state did not change. For example, typing in a search field and pressing Enter does nothing.</li>
+<li><strong>Focus lost:</strong> after an action, focus fell back to the page itself.</li>
+<li><strong>Focus did not move into the opened content:</strong> an element that opens a menu or dialog added content, but focus stayed on it.</li>
+<li><strong>Escape had no effect:</strong> inside an open dialog or menu, Escape did not close it. When NVDA used Escape itself to leave focus mode, the page never received it and nothing is evaluated.</li>
+<li><strong>Possible keyboard trap:</strong> after 12 Tab presses focus kept cycling between at most 4 elements outside a dialog (2.1.2). Modal dialogs keeping focus inside are expected and not reported.</li>
+<li><strong>Focus on an invisible element:</strong> Tab moved focus to a hidden element or one with no size on screen (2.4.3, 2.4.7).</li>
+<li><strong>Tab order:</strong> Tab moved focus back to an element earlier on the page, usually because of positive tabindex values (2.4.3).</li>
+<li><strong>Focusable element without a role or name</strong> (4.1.2).</li>
+<li><strong>Arrow keys had no effect:</strong> in focus mode, on a tab, menu item, radio button, list item, tree item, slider, spin button or grid cell (for example a date picker calendar), two arrow presses changed nothing (2.1.1).</li>
+<li><strong>Show/hide button does not report its state:</strong> a button or link (for example an accordion header) showed content on one press and hid it on the next, without aria-expanded (4.1.2). Buttons that only add content, such as "Load more", are not reported.</li>
+<li><strong>Changing the selection changed the page (3.2.2):</strong> in focus mode, changing a select, list or radio group with an arrow key, or a checkbox with Space, immediately changed the page.</li>
+<li><strong>Selection lists:</strong> Enter is not monitored on native selects (it is not expected to do anything); arrow keys are monitored on custom combo boxes and listboxes, but not on editable combo boxes with suggestions.</li>
+<li><strong>Error message not linked to the field:</strong> after submitting, an invalid field has no linked error description (3.3.1, 4.1.3).</li>
+</ul>
+<p>A short beep and an announcement confirm each recorded finding. These findings are marked "[Live]" in the results dialog, can be listed with the "Live monitoring" filter, and are included in reports and CSV files. Increase the delay in the settings for slow operations.</p>
+<p>Live findings are added to the same session as scan findings: press NVDA+Ctrl+Shift+A and choose the "Live monitoring" filter to review them. After each scan, when live monitoring is turned off and when NVDA exits, the session report is saved automatically into the "Auto-saved" subfolder of the reports folder if there are unsaved findings. One file is kept and updated per session; "New session" starts a new file (can be turned off in the settings).</p>
+
+<p><strong>Limitation:</strong> browsers do not pass tabindex values to NVDA, and in browse mode NVDA starts Tab from the reading cursor. A wrong tab order caused by positive tabindex values is therefore often invisible to NVDA users and to the add-on; the manual checklist item 2.4.3 explains how to test it.</p>
+<h2>Coverage by control type</h2>
+<p>What the add-on checks for each kind of control. "Scan" means NVDA+Shift+A, "Live" means live monitoring (NVDA+Shift+M). Items marked "Manual" are in the manual checklist.</p>
+<table border="1">
+<tr><th scope="col">Control</th><th scope="col">Scan</th><th scope="col">Live</th><th scope="col">Manual</th></tr>
+<tr><td>Buttons and links</td><td>Name, unclear name, visible text in name, links used as buttons</td><td>Enter/Space with no effect, focus lost</td><td>Target size</td></tr>
+<tr><td>Text fields and search</td><td>Label, placeholder-only label, duplicate labels, search outside a form</td><td>Enter with no effect, unlinked error message</td><td>Error suggestions</td></tr>
+<tr><td>Checkboxes, switches</td><td>Name, consent text without a checkbox</td><td>Space changing the page (3.2.2)</td><td>-</td></tr>
+<tr><td>Radio buttons</td><td>Name, group label</td><td>Arrows with no effect, arrows changing the page</td><td>-</td></tr>
+<tr><td>Native select</td><td>Label</td><td>Arrows changing the page (3.2.2)</td><td>-</td></tr>
+<tr><td>Custom combo boxes and listboxes</td><td>Label, open/closed state</td><td>Arrows with no effect, Escape</td><td>-</td></tr>
+<tr><td>Menus and menu buttons</td><td>Open/closed state</td><td>Arrows, Escape, focus into the menu</td><td>-</td></tr>
+<tr><td>Tabs</td><td>Name, selected tab</td><td>Arrows with no effect</td><td>-</td></tr>
+<tr><td>Accordions and disclosures</td><td>-</td><td>Show/hide without state</td><td>-</td></tr>
+<tr><td>Tree views</td><td>Name, expanded/collapsed on branches</td><td>Arrows with no effect</td><td>-</td></tr>
+<tr><td>Sliders, spin buttons</td><td>Name, current value</td><td>Arrows with no effect</td><td>-</td></tr>
+<tr><td>Progress bars</td><td>Name</td><td>-</td><td>Status messages (4.1.3)</td></tr>
+<tr><td>Dialogs and date pickers</td><td>Dialog name</td><td>Escape, focus lost, keyboard trap, arrows in the calendar grid</td><td>Focus order</td></tr>
+<tr><td>Tables</td><td>Header cells, empty header cells</td><td>-</td><td>-</td></tr>
+<tr><td>Carousels</td><td>Pause button</td><td>-</td><td>Moving content (2.2.2)</td></tr>
+<tr><td>Images</td><td>Alt text missing, file name, generic, too long</td><td>-</td><td>Alt text is correct</td></tr>
+<tr><td>Frames</td><td>Title</td><td>-</td><td>-</td></tr>
+<tr><td>Video and audio</td><td>-</td><td>-</td><td>Captions, audio description, audio control</td></tr>
+<tr><td>Custom clickable elements</td><td>Role, keyboard focus</td><td>Focusable element without role or name</td><td>-</td></tr>
+<tr><td>Keyboard focus in general</td><td>-</td><td>Tab order going backwards, focus on invisible elements, keyboard traps</td><td>Focus order without NVDA, focus visible</td></tr>
+</table>
+
+<h2>Comparison with previous scans</h2>
+<p>The last scan of each address is stored on your computer. When you audit the same page again (even on another day), findings are marked as New or Also present, and findings no longer found are listed as Fixed.</p>
+
+<h2>Settings</h2>
+<p>NVDA menu, Preferences, Settings, "Accessibility Auditor":</p>
+<ul>
+<li><strong>Reports:</strong> reports folder, project name and prepared by (shown at the top of reports), minimum severity included in reports and CSV, CSV separator (automatic, comma or semicolon), open the report after saving, include the element inventory, save the session report automatically.</li>
+<li><strong>Scanning and navigation:</strong> open the results window after a scan, announce the WCAG criterion when moving between findings, live monitoring wait time.</li>
+<li><strong>Rules:</strong> clickable elements without a role, English labels on pages in other languages, grouping of repeated findings.</li>
+<li><strong>Stored data:</strong> clear the ignore list and the scan history. The confirmation text is placed in a focused text box, so NVDA reads it immediately and it can be read again with the arrow keys; Tab moves to the Yes and No buttons. Enter and Escape choose No.</li>
+</ul>
+
+<h2>Browsers</h2>
+<p>The add-on works with full coverage in Firefox, Google Chrome and Microsoft Edge (with NVDA's default settings) and has been tested with all three. If NVDA's Advanced settings force UI Automation for Edge and other Chromium based browsers, some checks (page language, code locators, placeholder, clickable elements) are not available; the add-on says so in the summary and the report.</p>
+
+<h2>Languages</h2>
+<p>The add-on is available in English and Turkish and follows the NVDA interface language; reports use the same language. Translations into other languages are welcome.</p>
+</body></html>

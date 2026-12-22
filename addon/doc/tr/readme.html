@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Erişilebilirlik Denetçisi</title></head>
+<body>
+<h1>Erişilebilirlik Denetçisi 1.0</h1>
+<p>Yazar: Selçuk Uçar &lt;info@selcukucar.com&gt;</p>
+<p>Web sayfalarını, NVDA'nın tarayıcıdan gerçekte aldığı erişilebilirlik bilgisine göre denetler. Sorunları WCAG başarı kriteri, önem derecesi, konum, koddaki yer ve çözüm önerisiyle listeler. Sayfadaki tüm öğelerin envanterini çıkarır, önceki taramalarla karşılaştırır, HTML rapor, CSV ve kayıt sistemine yapıştırılmaya hazır metin üretir. Tüm veriler bilgisayarınızda kurallarla işlenir; hiçbir yapay zekâ hizmeti kullanılmaz ve hiçbir şey dışarı gönderilmez. Bu yüzden aynı sayfa her taramada aynı sonucu verir.</p>
+
+<h2>Kısayollar</h2>
+<p>Tümü NVDA menüsü, Tercihler, Girdi hareketleri, "Erişilebilirlik Denetçisi" kategorisinden değiştirilebilir.</p>
+<table>
+<thead><tr><th scope="col">Kısayol</th><th scope="col">İşlev</th></tr></thead>
+<tbody>
+<tr><td>NVDA+Shift+A</td><td>Sayfayı tara ve sonuç penceresini aç</td></tr>
+<tr><td>NVDA+Ctrl+Shift+A</td><td>Sonuç penceresini yeniden aç (son seçim korunur)</td></tr>
+<tr><td>NVDA+Shift+Page Down</td><td>Sayfada sonraki bulguya git</td></tr>
+<tr><td>NVDA+Shift+Page Up</td><td>Sayfada önceki bulguya git</td></tr>
+<tr><td>NVDA+Shift+N</td><td>Bulunduğunuz öğe için elle bulgu ekle</td></tr>
+<tr><td>NVDA+Ctrl+Shift+C</td><td>Son gidilen bulguyu kayıt metni olarak panoya kopyala</td></tr>
+<tr><td>NVDA+Shift+M</td><td>Canlı izlemeyi aç veya kapat</td></tr>
+</tbody>
+</table>
+
+<h2>Önerilen iş akışı</h2>
+<ol>
+<li>Sayfada NVDA+Shift+A ile tarayın. NVDA özeti okur ve sonuç penceresi açılır.</li>
+<li>Pencereyi kapatıp sayfada NVDA+Shift+Page Down ile bulgudan bulguya gezin. NVDA her bulguda sıra numarasını, önem derecesini ve başlığı söyler, ardından öğeyi okur.</li>
+<li>Kayda geçirmek istediğiniz bulguda NVDA+Ctrl+Shift+C ile metni kopyalayıp Jira'ya veya Azure DevOps'a yapıştırın.</li>
+<li>Otomatik denetimin yakalayamadığı bir sorun bulduğunuzda o öğedeyken NVDA+Shift+N ile elle bulgu ekleyin.</li>
+<li>Görünüm listesinden "Görseller", "Butonlar", "Bağlantılar" gibi envanterleri açıp adların amacı gerçekten anlatıp anlatmadığını değerlendirin.</li>
+<li>Akıştaki diğer sayfaları da tarayın; hepsi aynı oturumda toplanır. Sonunda HTML rapor veya CSV alın.</li>
+</ol>
+
+<h2>Sonuç penceresi</h2>
+<ul>
+<li><strong>Sayfa:</strong> Oturumdaki sayfalar arasında geçiş.</li>
+<li><strong>Görünüm:</strong> "Bulgular" ya da öğe envanterleri: Başlıklar, Bölgeler, Bağlantılar, Butonlar, Form alanları, Görseller, Tablolar, Çerçeveler, Bileşenler (kaydırıcılar, sekmeler, ağaçlar, iletişim kutuları, seçenek düğmeleri), Rolü olmayan tıklanabilir öğeler. Envanterde her öğe adıyla ve varsa sorunuyla listelenir.</li>
+<li><strong>Filtre:</strong> Önem derecesi, elle eklenenler, canlı izleme, yeni bulgular veya düzelenler.</li>
+<li><strong>Öğeye git (Enter):</strong> Pencere gizlenir, öğeye gidilir. NVDA+Ctrl+Shift+A ile aynı seçimle geri gelir.</li>
+<li><strong>Panoya kopyala:</strong> Bulguyu (veya envanterdeki öğeyi) kayıt metni olarak kopyalar.</li>
+<li><strong>Yoksay:</strong> Yanlış pozitifleri işaretler; karar site bazında saklanır ve rapora girmez. Yoksayılanlar "Yoksayılanları göster" ile yeniden listelenebilir.</li>
+<li><strong>Sil:</strong> Elle eklenen bulguyu siler.</li>
+<li><strong>HTML rapor / CSV dışa aktar:</strong> Tüm oturumu rapor klasörüne kaydeder.</li>
+<li><strong>Yeni oturum:</strong> Onay aldıktan sonra oturumu temizler.</li>
+<li><strong>Elle denetim listesi:</strong> Seçili sayfa için yönlendirmeli kontrol listesini açar (aşağıya bakın).</li>
+</ul>
+
+<h2>Otomatik denetimler</h2>
+<ul>
+<li>Sayfa: başlık (2.4.2), sayfa dilinin eksik veya yanlış olması (3.1.1)</li>
+<li>Görseller: alt metin yok, dosya adı gibi, genel geçer, çok uzun (1.1.1). Adı olmayan bir bağlantının tek içeriği olan görsel, bağlantıyla birlikte tek bulgu olarak raporlanır. Tarayıcı görsele kendi otomatik açıklamasını eklediyse (Edge) bulguda belirtilir: bu metin sayfadan gelmez ve her kullanıcıda bulunmaz.</li>
+<li>Bağlantılar: adsız, anlamı belirsiz, aynı metinle farklı hedef, buton gibi kullanılan bağlantı (2.4.4, 4.1.2)</li>
+<li>Butonlar: adsız, amacı anlaşılmayan ad ("X", "…" gibi) (2.4.6, 4.1.2)</li>
+<li>Form alanları: etiketsiz, etiketi yalnızca yer tutucudan gelen, aynı etiketi taşıyan alanlar (1.3.1, 2.4.6, 3.3.2, 4.1.2)</li>
+<li>Başlıklar: başlık yokluğu, H1 yokluğu, boş başlık, atlanan seviye (1.3.1, 2.4.6)</li>
+<li>Bölgeler: landmark yokluğu, main yokluğu, etiketsiz tekrar eden bölgeler (1.3.1, 2.4.1)</li>
+<li>Başlık hücresi olmayan veri tabloları (1.3.1), başlığı olmayan çerçeveler (4.1.2)</li>
+<li>Rolü olmayan tıklanabilir öğeler, yani özel kontroller (4.1.2; klavyeyle odaklanamıyorsa 2.1.1)</li>
+<li>Onay metni olup onay kutusu olmayan durumlar (1.3.1, 4.1.2)</li>
+<li>Form içinde olmayan arama alanları: Enter ile arama çalışmayabilir (kullanılabilirlik)</li>
+<li>Adı arama için olduğunu söylemeyen arama alanları; örneğin yer tutucu olarak kullanılan bir kampanya metni (2.4.6)</li>
+<li>Açık/kapalı durumunu (aria-expanded) bildirmeyen menü butonları ve açılır listeler (4.1.2)</li>
+<li>Adı olmayan kaydırıcılar, sayaçlar, ilerleme çubukları, ağaçlar, sekmeler ve iletişim kutuları (tarih seçici pencereleri dahil) (4.1.2)</li>
+<li>Geçerli değerini bildirmeyen kaydırıcılar ve sayaçlar (4.1.2). Chromium tabanlı tarayıcılar (Edge, Chrome) eksik değerin yerine varsayılan bir değer bildirdiği için bu sorun orada yalnızca canlı izlemede, ok tuşları değeri değiştirmediğinde ortaya çıkar.</li>
+<li>Hiçbir sekmenin seçili olarak işaretlenmediği sekme listeleri (4.1.2)</li>
+<li>Alt öğeleri olduğu hâlde açık/kapalı durumunu bildirmeyen ağaç dalları (4.1.2)</li>
+<li>Adlandırılmış bir grupta (fieldset/legend veya radiogroup) olmayan seçenek düğmeleri (1.3.1)</li>
+<li>Boş tablo başlık hücreleri (1.3.1)</li>
+<li>Duraklatma veya durdurma düğmesi olmayan karuseller ve slayt gösterileri (2.2.2, düşük: kendiliğinden hareket edip etmediğini kontrol edin)</li>
+<li>Görünen metni içermeyen erişilebilir adlar: ekranda "Gönder" yazan butonun adının "Submit form" olması gibi (2.5.3)</li>
+<li>Geliştirici tanımlayıcısına benzeyen adlar: "add-icon", "conceptImage", "Open Chatbot Button Icon" gibi (1.1.1, 2.4.6, 4.1.2)</li>
+<li>İngilizce dışındaki bir dilde olan sayfada İngilizce etiketler (3.1.2)</li>
+</ul>
+<h3>Tekrar eden bulguların gruplanması</h3>
+<p>Aynı kural aynı sınıfa sahip öğelerde ya da aynı ad kalıbında ("%20 Sepette İndirim", "%30 Sepette İndirim" gibi) en az üç kez tekrarlanırsa (ya da sınıfı olmayan benzer öğeler farklı bölümlere dağılmışsa) tek bir bulguda toplanır: "Rolü olmayan tıklanabilir öğe — 75 öğede, &lt;div class="product-item-fav-button"&gt;". Öğeye git ilk öğeye götürür; tüm öğeler raporda "Tümünü göster" altında ve envanterde listelenir. Ayarlardan kapatılabilir.</p>
+<p>Otomatik denetim sorunların yalnızca bir kısmını yakalar. Raporun sonundaki elle kontrol listesini de uygulayın.</p>
+
+<h2>Elle denetim kontrol listesi</h2>
+<p>Sonuç penceresindeki "Elle denetim listesi" düğmesi, otomatik olarak denetlenemeyen 31 WCAG 2.2 A/AA kriterini (kontrast, odak görünürlüğü, altyazı, zaman sınırları, hata önleme…) her biri için "Nasıl test edilir" yönergesiyle sunar. Her madde için Test edilmedi / Geçti / Kaldı / Uygulanamaz seçip not ekleyebilirsiniz. Kalan maddeler otomatik olarak bulguya dönüşür ve CSV'ye, kayıt metnine girer; tüm sonuçlar HTML raporda sayfa bazında tablo olarak yer alır. Raporun sonundaki "Elle kontrol edilmesi gerekenler" bölümünde yalnızca hiç test edilmemiş maddeler listelenir.</p>
+
+<h2>Erişilebilirlik puanı</h2>
+<p>Her taramada sayfa için 0-100 arası bir puan hesaplanır ve önceki taramanın puanıyla birlikte söylenir. Her sorun önem derecesine göre puanı düşürür (kritik 8, ciddi 4, orta 1,5, düşük 0,5), tekrar eden örnekler biraz daha düşürür. Puan ilerlemeyi izlemeye yarar; WCAG uyumluluğunun ölçüsü değildir.</p>
+
+<h2>Canlı izleme</h2>
+<p>NVDA+Shift+M ile açılır. Açıkken sayfayı her zamanki gibi kullanırsınız; eklenti Enter, Boşluk, Escape, Tab ve ok tuşlarını engellemeden izler; Enter ve Boşluk için belirlenen süre (varsayılan 3 saniye) sonunda sayfayı tuşa basmadan önceki hâliyle karşılaştırır:</p>
+<ul>
+<li><strong>Tuş etkisiz kaldı:</strong> Bir alanda, butonda veya bağlantıda Enter ya da Boşluk'a basıldı ama sayfa, içerik, odak veya öğenin durumu değişmedi. Örneğin bir arama alanına yazıp Enter'a bastığınızda hiçbir şey olmaması.</li>
+<li><strong>Odak kayboldu:</strong> Bir işlemden sonra odak sayfanın kendisine düştü.</li>
+<li><strong>Odak açılan içeriğe taşınmadı:</strong> Menü veya pencere açan bir öğede yeni içerik belirdi ama odak yerinde kaldı.</li>
+<li><strong>Escape etkisiz:</strong> Açık bir pencere veya menü içindeyken Escape'e basıldı ama kapanmadı. NVDA Escape'i odak kipinden tarama kipine geçmek için kullandıysa sayfa tuşu görmemiştir; bu durumda değerlendirme yapılmaz.</li>
+<li><strong>Olası klavye tuzağı:</strong> 12 kez Tab'a basıldığında odak, bir pencerenin dışında en fazla 4 öğe arasında dönüp durdu (2.1.2). Kalıcı pencerelerin odağı içinde tutması normaldir ve raporlanmaz.</li>
+<li><strong>Görünmeyen öğeye odak:</strong> Tab odağı gizli ya da ekranda boyutu olmayan bir öğeye taşıdı (2.4.3, 2.4.7).</li>
+<li><strong>Sekme sırası:</strong> Tab, odağı sayfada daha önce gelen bir öğeye geri taşıdı; genellikle pozitif tabindex değerlerinden kaynaklanır (2.4.3).</li>
+<li><strong>Rolü ve adı olmayan odaklanabilir öğe:</strong> Tab odağı NVDA'ya anlamlı bir rol ve ad iletmeyen bir öğeye taşıdı (4.1.2).</li>
+<li><strong>Ok tuşları etkisiz:</strong> Odak kipinde sekme, menü öğesi, radyo düğmesi, liste öğesi, ağaç öğesi, kaydırıcı, sayaç veya ızgara hücresi (örneğin tarih seçici takvimi) üzerinde ok tuşlarına iki kez basıldı ama hiçbir şey değişmedi (2.1.1).</li>
+<li><strong>Göster/gizle düğmesi durumunu bildirmiyor:</strong> Bir düğme veya bağlantı (örneğin akordeon başlığı) bir basışta içeriği gösterdi, sonrakinde gizledi, ama aria-expanded kullanmıyor (4.1.2). "Daha fazla yükle" gibi yalnızca içerik ekleyen düğmeler bildirilmez.</li>
+<li><strong>Seçim değişince sayfa değişti (3.2.2):</strong> Odak kipinde bir seçim kutusunda, listede veya radyo grubunda ok tuşuyla ya da bir onay kutusunda Boşluk ile seçim değiştirildiğinde sayfa hemen değişti.</li>
+<li><strong>Seçim kutuları:</strong> Yerel seçim kutularında Enter beklenen bir işlem olmadığı için izlenmez; ok tuşları özel açılır listelerde (role="combobox", role="listbox") izlenir, metin girilebilen birleşik kutularda (öneri listeleri) izlenmez.</li>
+<li><strong>Hata mesajı alana bağlanmamış:</strong> Gönderimden sonra geçersiz olarak işaretlenen bir alanın bağlı bir hata açıklaması yok (3.3.1, 4.1.3).</li>
+</ul>
+<p>Bulgu kaydedildiğinde kısa bir bip sesi duyulur ve NVDA bulguyu söyler. Bu bulgular sonuç penceresinde "[Canlı]" olarak görünür, "Canlı izleme" filtresiyle listelenebilir, rapora ve CSV'ye girer. Bekleme süresi ayarlardan değiştirilebilir. Yavaş çalışan işlemlerde süreyi artırın.</p>
+<p>Canlı izleme bulguları, taramadaki bulgularla aynı oturuma eklenir: NVDA+Ctrl+Shift+A ile sonuç penceresini açıp Filtre'den "Canlı izleme"yi seçerek inceleyebilirsiniz. Her taramadan sonra, canlı izleme kapanırken ve NVDA kapanırken, oturumda kaydedilmemiş bulgular varsa oturum raporu otomatik olarak rapor klasöründeki "Otomatik" alt klasörüne kaydedilir. Her oturum için tek bir dosya tutulur ve güncellenir; "Yeni oturum" yeni bir dosya başlatır (ayarlardan kapatılabilir).</p>
+
+<p><strong>Sınırlama:</strong> Tarayıcılar tabindex değerlerini NVDA'ya iletmez ve NVDA tarama kipinde Tab'ı okuma imlecinin bulunduğu yerden başlatır. Bu yüzden pozitif tabindex değerlerinden kaynaklanan yanlış sekme sırası çoğu zaman hem NVDA kullanıcılarına hem eklentiye görünmez; nasıl test edileceği elle denetim listesindeki 2.4.3 maddesinde anlatılır.</p>
+<h2>Denetim türlerine göre kapsam</h2>
+<p>Eklentinin her denetim türü için neyi kontrol ettiği. "Tarama" NVDA+Shift+A, "Canlı" canlı izleme (NVDA+Shift+M) demektir. "Elle" sütunundakiler elle denetim listesindedir.</p>
+<table border="1">
+<tr><th scope="col">Denetim</th><th scope="col">Tarama</th><th scope="col">Canlı</th><th scope="col">Elle</th></tr>
+<tr><td>Düğmeler ve bağlantılar</td><td>Ad, belirsiz ad, görünen metnin adda olması, düğme gibi kullanılan bağlantılar</td><td>Enter/Boşluk etkisiz, odak kaybı</td><td>Hedef boyutu</td></tr>
+<tr><td>Metin ve arama alanları</td><td>Etiket, yalnızca yer tutucuyla etiketleme, yinelenen etiketler, form dışındaki arama</td><td>Enter etkisiz, alana bağlanmamış hata mesajı</td><td>Hata önerisi</td></tr>
+<tr><td>Onay kutuları, anahtarlar</td><td>Ad, onay kutusu olmayan onay metni</td><td>Boşluk ile sayfa değişimi (3.2.2)</td><td>-</td></tr>
+<tr><td>Seçenek düğmeleri</td><td>Ad, grup etiketi</td><td>Ok tuşları etkisiz, ok tuşlarıyla sayfa değişimi</td><td>-</td></tr>
+<tr><td>Yerel seçim kutusu</td><td>Etiket</td><td>Ok tuşlarıyla sayfa değişimi (3.2.2)</td><td>-</td></tr>
+<tr><td>Özel açılır listeler</td><td>Etiket, açık/kapalı durumu</td><td>Ok tuşları etkisiz, Escape</td><td>-</td></tr>
+<tr><td>Menüler ve menü düğmeleri</td><td>Açık/kapalı durumu</td><td>Ok tuşları, Escape, odağın menüye geçmesi</td><td>-</td></tr>
+<tr><td>Sekmeler</td><td>Ad, seçili sekme</td><td>Ok tuşları etkisiz</td><td>-</td></tr>
+<tr><td>Akordeonlar ve aç/kapa düğmeleri</td><td>-</td><td>Durum bildirmeden göster/gizle</td><td>-</td></tr>
+<tr><td>Ağaç görünümleri</td><td>Ad, dalların açık/kapalı durumu</td><td>Ok tuşları etkisiz</td><td>-</td></tr>
+<tr><td>Kaydırıcılar, sayaçlar</td><td>Ad, geçerli değer</td><td>Ok tuşları etkisiz</td><td>-</td></tr>
+<tr><td>İlerleme çubukları</td><td>Ad</td><td>-</td><td>Durum mesajları (4.1.3)</td></tr>
+<tr><td>İletişim kutuları ve tarih seçiciler</td><td>İletişim kutusunun adı</td><td>Escape, odak kaybı, klavye tuzağı, takvim ızgarasında ok tuşları</td><td>Odak sırası</td></tr>
+<tr><td>Tablolar</td><td>Başlık hücreleri, boş başlık hücreleri</td><td>-</td><td>-</td></tr>
+<tr><td>Karuseller</td><td>Duraklatma düğmesi</td><td>-</td><td>Hareketli içerik (2.2.2)</td></tr>
+<tr><td>Görseller</td><td>Eksik, dosya adı gibi, genel veya çok uzun alternatif metin</td><td>-</td><td>Alternatif metnin doğruluğu</td></tr>
+<tr><td>Çerçeveler</td><td>Başlık</td><td>-</td><td>-</td></tr>
+<tr><td>Video ve ses</td><td>-</td><td>-</td><td>Altyazı, sesli betimleme, ses denetimi</td></tr>
+<tr><td>Özel tıklanabilir öğeler</td><td>Rol, klavye odağı</td><td>Rolü veya adı olmayan odaklanabilir öğe</td><td>-</td></tr>
+<tr><td>Genel klavye odağı</td><td>-</td><td>Geriye giden sekme sırası, görünmeyen öğeye odak, klavye tuzağı</td><td>NVDA kapalıyken odak sırası, odak görünürlüğü</td></tr>
+</table>
+
+<h2>Önceki taramayla karşılaştırma</h2>
+<p>Her adresin son taraması bilgisayarınızda saklanır. Aynı sayfayı yeniden taradığınızda (başka bir gün de olsa) bulgular "Yeni" veya "Önceki taramada da vardı" olarak işaretlenir; artık bulunamayanlar "Düzelenler" olarak listelenir.</p>
+
+<h2>Ayarlar</h2>
+<p>NVDA menüsü, Tercihler, Ayarlar, "Erişilebilirlik Denetçisi" kategorisinde:</p>
+<ul>
+<li><strong>Raporlar:</strong> rapor klasörü, proje adı ve hazırlayan (raporun başında görünür), raporlara ve CSV'ye dahil edilecek en düşük önem derecesi, CSV ayırıcısı (otomatik, virgül veya noktalı virgül; Türkçe Excel için noktalı virgül), raporu kaydettikten sonra açma, rapora öğe envanterini ekleme, oturum raporunu otomatik kaydetme.</li>
+<li><strong>Tarama ve gezinme:</strong> taramadan sonra sonuç penceresini açma, bulgular arasında gezinirken WCAG kriterini söyleme, canlı izlemede tepki için bekleme süresi.</li>
+<li><strong>Kurallar:</strong> rolü olmayan tıklanabilir öğeler kuralı, başka dillerdeki sayfalarda İngilizce etiket kuralı, tekrar eden bulguların gruplanması.</li>
+<li><strong>Saklanan veriler:</strong> yoksayma listesini ve tarama geçmişini temizleme. Onay metni odaklanan bir metin kutusunda gösterilir; NVDA metni hemen okur, ok tuşlarıyla yeniden okunabilir. Tab ile Evet ve Hayır düğmelerine geçilir; Enter ve Escape Hayır'ı seçer.</li>
+</ul>
+
+<h2>Tarayıcılar</h2>
+<p>Eklenti Firefox, Google Chrome ve Microsoft Edge'de (NVDA'nın varsayılan ayarlarıyla) tam kapsamla çalışır ve üçünde de test edilmiştir. NVDA'nın Gelişmiş ayarlarında Edge ve Chromium tabanlı tarayıcılar için UI Automation zorunlu kılındıysa bazı denetimler (sayfa dili, koddaki yer, yer tutucu, tıklanabilir öğeler) yapılamaz; eklenti bu durumu özette ve raporda belirtir.</p>
+
+<h2>Diller</h2>
+<p>Eklenti İngilizce ve Türkçe kullanılabilir; NVDA'nın arayüz dilini izler. Rapor da aynı dilde üretilir. Başka dillere çeviriler memnuniyetle karşılanır.</p>
+</body></html>

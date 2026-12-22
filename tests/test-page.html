@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Erişilebilirlik Denetçisi - Test tezgâhı</title>
+<style>
+body{font-family:Segoe UI,Arial,sans-serif;max-width:50rem;margin:1rem auto;line-height:1.5}
+section{border:1px solid #999;padding:.5rem 1rem;margin:1rem 0}
+.kaydirici{width:12rem;height:1rem;background:#ccd;margin:.3rem 0}
+.kaydirici:focus,[role=gridcell]:focus{outline:3px solid #036}
+.dialog{border:2px solid #333;padding:1rem;background:#f4f4f4;margin-top:.5rem}
+.offscreen-link{position:absolute;left:-10000px;top:auto}
+.error{color:#b00020}
+.generic{display:inline-block;width:20px;height:20px;background:#ccc}
+[role=tab][aria-selected=true]{font-weight:bold}
+</style>
+</head>
+<body>
+<header><p>Test tezgâhı: her bölüm bilerek hatalı yapılmıştır. Yanında "doğru örnek" yazanlar karşılaştırma içindir ve bulgu üretmemelidir.</p></header>
+<main>
+<h1>Erişilebilirlik Denetçisi test tezgâhı</h1>
+
+<section>
+<h2>1. Arama: Enter çalışmıyor</h2>
+<p>Alana bir şey yazıp Enter'a basın: hiçbir şey olmaz. Ara butonu ise çalışır.</p>
+<input type="text" id="kotuArama" placeholder="Ürün ara">
+<button type="button" id="kotuAraBtn">Ara</button>
+<div id="kotuSonuc"></div>
+</section>
+
+<section>
+<h2>2. Arama: doğru örnek</h2>
+<form role="search" id="iyiForm">
+<label for="iyiArama">Sitede ara</label>
+<input type="search" id="iyiArama">
+<button type="submit">Ara</button>
+</form>
+<div role="status" id="iyiSonuc"></div>
+</section>
+
+<section>
+<h2>3. Görünen metinle uyuşmayan ad</h2>
+<button type="button" aria-label="Submit form">Gönder</button>
+</section>
+
+<section>
+<h2>4. Escape ile kapanmayan pencere</h2>
+<button type="button" id="pencereAc">Pencereyi aç</button>
+<div id="pencere" role="dialog" aria-label="Kampanya penceresi" class="dialog" hidden>
+<p>Bu pencere Escape ile kapanmaz.</p>
+<button type="button" id="pencereTamam">Tamam</button>
+<button type="button" id="pencereKapat">Kapat</button>
+</div>
+</section>
+
+<section>
+<h2>5. Odak kaybı</h2>
+<p>Bu butona Tab ile gelip Enter'a basın: buton kendini siler ve odak sayfaya düşer.</p>
+<button type="button" id="satirSil">Satırı sil</button>
+</section>
+
+<section>
+<h2>6. Ok tuşlarıyla çalışmayan sekmeler</h2>
+<div role="tablist" aria-label="Ürün bilgileri">
+<span role="tab" tabindex="0" aria-selected="true" id="sekme1">Açıklama</span>
+<span role="tab" tabindex="0" aria-selected="false" id="sekme2">Yorumlar</span>
+<span role="tab" tabindex="0" aria-selected="false" id="sekme3">Kargo</span>
+</div>
+</section>
+
+<section>
+<h2>7. Bağlanmamış form hatası</h2>
+<form id="hataForm" novalidate>
+<label for="eposta">E-posta</label>
+<input type="email" id="eposta">
+<span class="error" id="epostaHata"></span>
+<button type="submit">Gönder</button>
+</form>
+</section>
+
+<section>
+<h2>8. Görünmeyen ve rolsüz odaklanabilir öğeler</h2>
+<a href="#gizli" class="offscreen-link">Ekran dışındaki menü bağlantısı</a>
+<span class="generic" tabindex="0"></span>
+<a href="#devam">Devam bağlantısı</a>
+</section>
+
+<section>
+<h2>9. Klavye tuzağı</h2>
+<p>Bu üç bağlantıda Tab ile ilerlerken sonuncudan sonra odak ilkine geri döner. Çıkmak için Shift+Tab kullanın.</p>
+<div id="tuzak">
+<a href="#t1" id="tuzak1">Tuzak bir</a>
+<a href="#t2" id="tuzak2">Tuzak iki</a>
+<a href="#t3" id="tuzak3">Tuzak üç</a>
+</div>
+</section>
+
+<section>
+<h2>10. Rolsüz tıklanabilir öğe ve onay kutusu</h2>
+<div id="sahteOnay" class="generic"></div> <span>Üyelik sözleşmesini okudum, kabul ediyorum.</span>
+</section>
+
+<section>
+<h2>11. Seçince sayfayı değiştiren seçim kutusu</h2>
+<p>Odak kipinde ok tuşuyla seçenek değiştirdiğiniz anda sayfa yenilenir.</p>
+<label for="sirala">Sıralama</label>
+<select id="sirala" onchange="location.search='?sirala=' + this.value">
+<option value="onerilen">Önerilen</option>
+<option value="artan">Fiyat: artan</option>
+<option value="azalan">Fiyat: azalan</option>
+</select>
+</section>
+
+<section>
+<h2>12. Ok tuşlarıyla çalışmayan özel açılır liste</h2>
+<div role="combobox" tabindex="0" aria-label="Ülke seçin" aria-haspopup="listbox" id="ozelListe">Türkiye</div>
+<ul role="listbox" id="ozelSecenekler" hidden>
+<li role="option">Türkiye</li><li role="option">Almanya</li><li role="option">Fransa</li>
+</ul>
+</section>
+
+<section>
+<h2>13. Durumunu bildirmeyen menü butonu</h2>
+<button type="button" aria-haspopup="true" id="hesapBtn">Hesabım</button>
+<ul id="hesapMenu" hidden><li><a href="#siparisler">Siparişlerim</a></li><li><a href="#cikis">Çıkış</a></li></ul>
+</section>
+
+<section>
+<h2>14. Seçim kutusu: doğru örnek</h2>
+<label for="beden">Beden</label>
+<select id="beden"><option>S</option><option>M</option><option>L</option></select>
+</section>
+
+<section>
+<h2>15. Kaydırıcı ve sayaç</h2>
+<p>Hatalı: adı olmayan kaydırıcı ve ok tuşlarıyla değeri değişmeyen kaydırıcı. Odak kipinde Sağ ok'a iki kez basın.</p>
+<div class="kaydirici" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"></div>
+<span id="hacimEtiket">Ses düzeyi</span>
+<div class="kaydirici" role="slider" tabindex="0" aria-labelledby="hacimEtiket" aria-valuemin="0" aria-valuemax="10" aria-valuenow="5"></div>
+<p>Hatalı: değerini bildirmeyen sayaç. Edge ve Chrome eksik değer yerine 0 bildirdiği için taramada görünmez; odak kipinde Yukarı ok'a iki kez basın, canlı izleme yakalar.</p>
+<div role="spinbutton" tabindex="0" aria-label="Kişi sayısı"></div>
+<p>Doğru: etiketli, değeri ok tuşlarıyla değişen kaydırıcı.</p>
+<label for="fiyat">En yüksek fiyat</label>
+<input type="range" id="fiyat" min="0" max="5000" step="500" value="2500">
+</section>
+
+<section>
+<h2>16. Sekmeler</h2>
+<p>Hatalı: hiçbir sekme seçili olarak işaretlenmemiş.</p>
+<div role="tablist" aria-label="Ürün bilgileri (hatalı)">
+<button role="tab" id="kotuSekme1">Açıklama</button>
+<button role="tab" id="kotuSekme2" tabindex="-1">Yorumlar</button>
+</div>
+<p>Doğru: seçili sekme bildiriliyor, ok tuşlarıyla geçiş yapılabiliyor.</p>
+<div role="tablist" aria-label="Ürün bilgileri" id="iyiSekmeler">
+<button role="tab" aria-selected="true" aria-controls="iyiPanel1" id="iyiSekme1">Açıklama</button>
+<button role="tab" aria-selected="false" aria-controls="iyiPanel2" id="iyiSekme2" tabindex="-1">Yorumlar</button>
+</div>
+<div role="tabpanel" id="iyiPanel1" aria-labelledby="iyiSekme1">Pamuklu tişört, makinede yıkanabilir.</div>
+<div role="tabpanel" id="iyiPanel2" aria-labelledby="iyiSekme2" hidden>4,5 puan, 120 yorum.</div>
+</section>
+
+<section>
+<h2>17. Ağaç görünümü</h2>
+<p>Hatalı: alt öğeleri olan dal açık/kapalı durumunu bildirmiyor.</p>
+<ul role="tree" aria-label="Kategoriler (hatalı)">
+<li role="treeitem" tabindex="0">Elektronik
+<ul role="group"><li role="treeitem" tabindex="-1">Telefon</li><li role="treeitem" tabindex="-1">Bilgisayar</li></ul>
+</li>
+<li role="treeitem" tabindex="-1">Kitap</li>
+</ul>
+<p>Doğru:</p>
+<ul role="tree" aria-label="Kategoriler">
+<li role="treeitem" aria-expanded="true" tabindex="0">Giyim
+<ul role="group"><li role="treeitem" tabindex="-1">Kadın</li><li role="treeitem" tabindex="-1">Erkek</li></ul>
+</li>
+<li role="treeitem" tabindex="-1">Spor</li>
+</ul>
+</section>
+
+<section>
+<h2>18. Seçenek düğmeleri</h2>
+<p>Hatalı: soru gruba bağlı değil. Kargo ücretli olsun mu?</p>
+<label><input type="radio" name="kotuKargo"> Evet</label>
+<label><input type="radio" name="kotuKargo"> Hayır</label>
+<p>Doğru:</p>
+<fieldset>
+<legend>Teslimat yöntemi</legend>
+<label><input type="radio" name="teslimat" checked> Kargo</label>
+<label><input type="radio" name="teslimat"> Mağazadan teslim</label>
+</fieldset>
+</section>
+
+<section>
+<h2>19. Akordeon</h2>
+<p>Hatalı: içeriği açıp kapatıyor ama durumunu bildirmiyor. Tarama kipinde Enter'a iki kez basın (açıp kapatın).</p>
+<button id="kotuAkordeon">Kargo ve iade bilgileri</button>
+<div id="kotuAkordeonIcerik" hidden><p>Siparişler 2 iş günü içinde kargoya verilir. 14 gün içinde ücretsiz iade hakkınız vardır. İade için ürünü orijinal ambalajında gönderin.</p></div>
+<p>Doğru:</p>
+<h3><button id="iyiAkordeon" aria-expanded="false" aria-controls="iyiAkordeonIcerik">Ödeme seçenekleri</button></h3>
+<div id="iyiAkordeonIcerik" hidden><p>Kredi kartı, banka kartı ve havale ile ödeme yapabilirsiniz. 12 aya varan taksit seçenekleri mevcuttur.</p></div>
+</section>
+
+<section>
+<h2>20. Tarih seçici</h2>
+<p>Hatalı: takvim penceresinin adı yok ve gün hücrelerinde ok tuşları çalışmıyor. Düğmeye basın, odak kipinde Sağ ok'a iki kez basın.</p>
+<label for="kotuTarih">Teslim tarihi</label>
+<input type="text" id="kotuTarih" placeholder="gg.aa.yyyy">
+<button id="kotuTakvimAc">Takvimi aç</button>
+<div role="dialog" id="kotuTakvim" class="dialog" hidden>
+<table role="grid">
+<tr><th>Pzt</th><th>Sal</th><th>Çar</th></tr>
+<tr><td role="gridcell" tabindex="0" id="gun1">1</td><td role="gridcell" tabindex="-1">2</td><td role="gridcell" tabindex="-1">3</td></tr>
+</table>
+<button id="kotuTakvimKapat">Kapat</button>
+</div>
+<p>Doğru: tarayıcının yerel tarih alanı.</p>
+<label for="iyiTarih">Doğum tarihi</label>
+<input type="date" id="iyiTarih">
+</section>
+
+<section>
+<h2>21. Tablo başlıkları</h2>
+<p>Hatalı: işlemler sütununun başlığı boş.</p>
+<table>
+<caption>Siparişler</caption>
+<tr><th scope="col">Sipariş no</th><th scope="col">Tutar</th><th scope="col"></th></tr>
+<tr><td>1001</td><td>450 TL</td><td><button>Sil</button></td></tr>
+</table>
+</section>
+
+<section>
+<h2>22. Karusel</h2>
+<p>Hatalı: kendiliğinden dönüyor, duraklatma düğmesi yok.</p>
+<div class="carousel" aria-roledescription="carousel" aria-label="Kampanyalar">
+<div class="carousel-slide" aria-roledescription="slide" id="slayt">Kışa özel %30 indirim</div>
+<button aria-label="Önceki kampanya" id="slaytGeri">‹</button>
+<button aria-label="Sonraki kampanya" id="slaytIleri">›</button>
+</div>
+</section>
+</main>
+
+<script>
+document.getElementById('kotuAraBtn').addEventListener('click', function () {
+  document.getElementById('kotuSonuc').textContent = '"' + document.getElementById('kotuArama').value + '" için 3 sonuç bulundu: Kırmızı çanta, Mavi çanta, Siyah cüzdan.';
+});
+document.getElementById('iyiForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var q = document.getElementById('iyiArama').value;
+  document.getElementById('iyiSonuc').innerHTML = '<p>"' + q + '" için 5 sonuç bulundu.</p><ul><li>Kırmızı deri çanta, 1.250 TL</li><li>Mavi kumaş çanta, 640 TL</li><li>Siyah deri cüzdan, 480 TL</li><li>Kahverengi sırt çantası, 890 TL</li><li>Bej omuz çantası, 720 TL</li></ul>';
+});
+var pencere = document.getElementById('pencere');
+document.getElementById('pencereAc').addEventListener('click', function () { pencere.hidden = false; document.getElementById('pencereTamam').focus(); });
+document.getElementById('pencereKapat').addEventListener('click', function () { pencere.hidden = true; document.getElementById('pencereAc').focus(); });
+document.getElementById('pencereTamam').addEventListener('click', function () { pencere.hidden = true; document.getElementById('pencereAc').focus(); });
+document.getElementById('satirSil').addEventListener('click', function () { this.remove(); });
+document.getElementById('hataForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var f = document.getElementById('eposta');
+  if (!/@/.test(f.value)) {
+    f.setAttribute('aria-invalid', 'true');
+    document.getElementById('epostaHata').textContent = 'Geçerli bir e-posta adresi girin.';
+  }
+});
+document.getElementById('tuzak3').addEventListener('keydown', function (e) {
+  if (e.key === 'Tab' && !e.shiftKey) { e.preventDefault(); document.getElementById('tuzak1').focus(); }
+});
+document.getElementById('sahteOnay').addEventListener('click', function () { this.classList.toggle('isaretli'); });
+document.getElementById('ozelListe').addEventListener('click', function () { var l = document.getElementById('ozelSecenekler'); l.hidden = !l.hidden; });
+document.getElementById('hesapBtn').addEventListener('click', function () { var m = document.getElementById('hesapMenu'); m.hidden = !m.hidden; });
+
+document.getElementById('kotuAkordeon').addEventListener('click', function () { var d = document.getElementById('kotuAkordeonIcerik'); d.hidden = !d.hidden; });
+document.getElementById('iyiAkordeon').addEventListener('click', function () {
+  var d = document.getElementById('iyiAkordeonIcerik'); d.hidden = !d.hidden; this.setAttribute('aria-expanded', String(!d.hidden));
+});
+var iyiSekmeler = [document.getElementById('iyiSekme1'), document.getElementById('iyiSekme2')];
+function sekmeSec(i) {
+  iyiSekmeler.forEach(function (t, j) {
+    t.setAttribute('aria-selected', String(i === j)); t.tabIndex = i === j ? 0 : -1;
+    document.getElementById(t.getAttribute('aria-controls')).hidden = i !== j;
+  });
+  iyiSekmeler[i].focus();
+}
+iyiSekmeler.forEach(function (t, i) {
+  t.addEventListener('click', function () { sekmeSec(i); });
+  t.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); sekmeSec(1 - i); }
+  });
+});
+document.getElementById('kotuTakvimAc').addEventListener('click', function () {
+  document.getElementById('kotuTakvim').hidden = false; document.getElementById('gun1').focus();
+});
+document.getElementById('kotuTakvimKapat').addEventListener('click', function () {
+  document.getElementById('kotuTakvim').hidden = true; document.getElementById('kotuTakvimAc').focus();
+});
+var kampanyalar = ['Kışa özel %30 indirim', 'Kargo bedava', 'Yeni sezon ürünleri'], k = 0;
+function slayt(d) { k = (k + d + kampanyalar.length) % kampanyalar.length; document.getElementById('slayt').textContent = kampanyalar[k]; }
+document.getElementById('slaytGeri').addEventListener('click', function () { slayt(-1); });
+document.getElementById('slaytIleri').addEventListener('click', function () { slayt(1); });
+setInterval(function () { slayt(1); }, 4000);
+</script>
+</body>
+</html>

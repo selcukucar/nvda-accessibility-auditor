@@ -1,0 +1,2399 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: accessibilityAuditor 1.0.0\n"
+"Last-Translator: Selçuk Uçar <info@selcukucar.com>\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Accessibility Auditor"
+msgstr "Erişilebilirlik Denetçisi"
+
+msgid "Scanning the page…"
+msgstr "Sayfa taranıyor…"
+
+msgid "Audits the accessibility of the current web page and shows the results"
+msgstr ""
+"Geçerli web sayfasının erişilebilirliğini denetler ve sonuçları gösterir"
+
+msgid "Reopens the accessibility audit results dialog"
+msgstr "Erişilebilirlik denetimi sonuç penceresini yeniden açar"
+
+msgid "Moves to the next accessibility finding on the page"
+msgstr "Sayfadaki sonraki erişilebilirlik bulgusuna gider"
+
+msgid "Moves to the previous accessibility finding on the page"
+msgstr "Sayfadaki önceki erişilebilirlik bulgusuna gider"
+
+msgid ""
+"Turns live monitoring on or off: records keys without effect, focus "
+"problems, keyboard traps and unlinked form errors"
+msgstr ""
+"Canlı izlemeyi açar veya kapatır: etkisiz tuşları, odak sorunlarını, klavye "
+"tuzaklarını ve alana bağlanmamış form hatalarını kaydeder"
+
+msgid "Adds an accessibility finding manually for the current element"
+msgstr "Bulunduğunuz öğe için elle erişilebilirlik bulgusu ekler"
+
+msgid "Copied to the clipboard."
+msgstr "Panoya kopyalandı."
+
+msgid "Finding copied; you can paste it into your issue tracker."
+msgstr "Bulgu kopyalandı; kayıt sisteminize yapıştırabilirsiniz."
+
+msgid "Copies the last visited finding to the clipboard as ticket text"
+msgstr "Son gidilen bulguyu kayıt (bilet) metni olarak panoya kopyalar"
+
+msgid "Move to a web page to audit it."
+msgstr "Denetim için bir web sayfasında olmalısınız."
+
+msgid "The page is still loading; try again in a moment."
+msgstr "Sayfa henüz yükleniyor, biraz sonra tekrar deneyin."
+
+msgid ""
+"Limited check: this document is not accessed through IAccessible2. See the "
+"summary for details."
+msgstr ""
+"Sınırlı denetim: bu belgeye IAccessible2 üzerinden erişilmiyor. Ayrıntılar "
+"özette."
+
+msgid ""
+"No page has been audited in this session yet; a new session starts "
+"automatically when NVDA starts. Press NVDA+Shift+A to audit the current "
+"page."
+msgstr ""
+"Bu oturumda henüz tarama yapılmadı; NVDA her başladığında yeni bir oturum "
+"kendiliğinden başlar. Bu sayfayı taramak için NVDA+Shift+A'ya basın."
+
+msgid "This page was closed or reloaded. Audit it again to go to elements."
+msgstr ""
+"Bu sayfa kapanmış ya da yeniden yüklenmiş. Öğelere gitmek için sayfayı "
+"yeniden tarayın."
+
+msgid "No audit results for this page. Press NVDA+Shift+A to audit."
+msgstr "Bu sayfa için tarama sonucu yok. Taramak için NVDA+Shift+A."
+
+msgid "No findings on this page."
+msgstr "Bu sayfada bulgu yok."
+
+msgid "{index} of {total}. {severity}: {title}."
+msgstr "{index} / {total}. {severity}: {title}."
+
+msgid ""
+"Live monitoring on. Use the page as usual; Enter, Space, Escape, Tab and "
+"arrow key problems are recorded."
+msgstr ""
+"Canlı izleme açık. Sayfayı her zamanki gibi kullanın; Enter, Boşluk, Escape,"
+" Tab ve ok tuşlarıyla ilgili sorunlar kaydedilir."
+
+msgid "You have not moved to a finding yet."
+msgstr "Henüz bir bulguya gidilmedi."
+
+msgid "Auto-saved"
+msgstr "Otomatik"
+
+msgid "An error occurred while scanning. See the NVDA log for details."
+msgstr "Tarama sırasında bir hata oluştu. Ayrıntılar NVDA günlüğünde."
+
+msgid ""
+"NVDA+Shift+Page Down moves to the findings; NVDA+Control+Shift+A opens the "
+"results."
+msgstr ""
+"Bulgulara gitmek için NVDA+Shift+Page Down, sonuçları açmak için "
+"NVDA+Ctrl+Shift+A."
+
+msgid "Last finding."
+msgstr "Son bulgu."
+
+msgid "First finding."
+msgstr "İlk bulgu."
+
+msgid "Live monitoring off. {count} findings recorded in this session."
+msgstr "Canlı izleme kapalı. Bu oturumda {count} bulgu kaydedildi."
+
+msgid ""
+"Press NVDA+Control+Shift+A to review them; choose the Live monitoring filter"
+" to see only these."
+msgstr ""
+"İncelemek için NVDA+Ctrl+Shift+A; yalnızca bunları görmek için Canlı izleme "
+"filtresini seçin."
+
+msgid "The session report was saved automatically in the Auto-saved folder."
+msgstr "Oturum raporu Otomatik klasörüne kaydedildi."
+
+msgid "Could not read the current element."
+msgstr "Bulunduğunuz öğe okunamadı."
+
+msgid "The report could not be saved."
+msgstr "Rapor kaydedilemedi."
+
+msgid "HTML report saved in {folder}."
+msgstr "HTML rapor kaydedildi: {folder}."
+
+msgid "The CSV file could not be saved."
+msgstr "CSV dosyası kaydedilemedi."
+
+msgid "CSV saved: {name}, in {folder}."
+msgstr "CSV kaydedildi: {name}, {folder} klasöründe."
+
+msgid "{page} (dialog)"
+msgstr "{page} (iletişim kutusu)"
+
+msgid "{count} ignored."
+msgstr "{count} bulgu yoksayıldı."
+
+msgid "Compared with the previous scan: {new} new, {fixed} fixed."
+msgstr "Önceki taramaya göre {new} yeni, {fixed} düzeldi."
+
+msgid ""
+"Could not move to the element. The page may have changed; audit it again."
+msgstr "Öğeye gidilemedi. Sayfa değişmiş olabilir; yeniden tarayın."
+
+msgid "This finding is about the whole page."
+msgstr "Bu bulgu sayfanın geneliyle ilgili."
+
+msgid "Live monitoring could not be started. See the NVDA log for details."
+msgstr "Canlı izleme başlatılamadı. Ayrıntılar NVDA günlüğünde."
+
+msgid "Application"
+msgstr "Uygulama"
+
+msgid "The report could not be saved automatically."
+msgstr "Rapor otomatik olarak kaydedilemedi."
+
+msgid "Untitled page"
+msgstr "Adsız sayfa"
+
+msgid "Finding added. This page has {count} findings."
+msgstr "Bulgu eklendi. Bu sayfada {count} bulgu var."
+
+msgid "Not tested"
+msgstr "Test edilmedi"
+
+msgid "Pass"
+msgstr "Geçti"
+
+msgid "Fail"
+msgstr "Kaldı"
+
+msgid "Not applicable"
+msgstr "Uygulanamaz"
+
+msgid "Alternative texts are accurate"
+msgstr "Alternatif metinler doğru"
+
+msgid ""
+"Open the Images inventory and read each alt text. Does it convey what the "
+"image shows or does? Decorative images should be skipped by NVDA."
+msgstr ""
+"Görseller envanterini açın ve her alt metni okuyun. Görselin ne gösterdiğini"
+" veya ne işe yaradığını aktarıyor mu? Süs amaçlı görseller NVDA tarafından "
+"atlanmalı."
+
+msgid "Videos have captions"
+msgstr "Videolarda altyazı var"
+
+msgid ""
+"Play each video with speech. Are there synchronised captions for all spoken "
+"content and important sounds?"
+msgstr ""
+"Her videoyu sesli oynatın. Tüm konuşmalar ve önemli sesler için eş zamanlı "
+"altyazı var mı?"
+
+msgid "Videos have audio description"
+msgstr "Videolarda sesli betimleme var"
+
+msgid ""
+"Is visual information that is important to understand a video (text on "
+"screen, actions) also given in the audio track or an audio-described "
+"version?"
+msgstr ""
+"Videoyu anlamak için önemli olan görsel bilgiler (ekrandaki yazılar, "
+"eylemler) ses kaydında ya da sesli betimlemeli bir sürümde de veriliyor mu?"
+
+msgid "Reading order is meaningful"
+msgstr "Okuma sırası anlamlı"
+
+msgid ""
+"Read the page from top to bottom in browse mode (NVDA+Down arrow). Does the "
+"content come in a logical order, without columns or cards mixed up?"
+msgstr ""
+"Sayfayı tarama kipinde baştan sona okuyun (NVDA+Aşağı ok). İçerik, sütunlar "
+"veya kartlar karışmadan mantıklı bir sırayla geliyor mu?"
+
+msgid "Instructions do not rely only on shape, colour or position"
+msgstr "Talimatlar yalnızca şekle, renge veya konuma dayanmıyor"
+
+msgid ""
+"Look for instructions such as 'click the green button' or 'see the box on "
+"the right'. They must also name the element."
+msgstr ""
+"'Yeşil butona tıklayın' veya 'sağdaki kutuya bakın' gibi talimatları arayın."
+" Öğenin adını da belirtmeleri gerekir."
+
+msgid "Works in both orientations"
+msgstr "Her iki yönde de çalışıyor"
+
+msgid ""
+"On a phone or tablet, the page must work in both portrait and landscape."
+msgstr "Telefon veya tablette sayfa hem dikey hem yatay konumda çalışmalı."
+
+msgid "Colour is not the only way to convey information"
+msgstr "Bilgi yalnızca renkle aktarılmıyor"
+
+msgid ""
+"Required fields, errors, links in text and chart lines must also be marked "
+"with text, an icon or underline, not only colour."
+msgstr ""
+"Zorunlu alanlar, hatalar, metin içindeki bağlantılar ve grafik çizgileri "
+"yalnızca renkle değil; metin, simge veya alt çizgiyle de işaretlenmeli."
+
+msgid "Audio can be paused"
+msgstr "Ses durdurulabiliyor"
+
+msgid ""
+"Does any sound play automatically for more than 3 seconds? It must be "
+"possible to stop it, or it must not play at all."
+msgstr ""
+"3 saniyeden uzun süre kendiliğinden çalan bir ses var mı? Durdurulabilmeli "
+"ya da hiç çalmamalı."
+
+msgid "Text contrast is sufficient"
+msgstr "Metin kontrastı yeterli"
+
+msgid ""
+"Ask a sighted colleague or use a contrast tool: normal text needs 4.5:1, "
+"large text 3:1 against the background."
+msgstr ""
+"Gören bir çalışma arkadaşınıza sorun ya da bir kontrast aracı kullanın: "
+"normal metin için arka planla 4,5:1, büyük metin için 3:1 gerekir."
+
+msgid "Text can be resized to 200%"
+msgstr "Metin %200 büyütülebiliyor"
+
+msgid ""
+"Zoom the browser to 200% (Control+Plus). Is all content still readable and "
+"usable, without cut-off text?"
+msgstr ""
+"Tarayıcıyı %200 yakınlaştırın (Ctrl+Artı). Tüm içerik, kesilen metin olmadan"
+" okunabilir ve kullanılabilir mi?"
+
+msgid "Content reflows at 320 pixels"
+msgstr "İçerik 320 pikselde yeniden akıyor"
+
+msgid ""
+"Zoom to 400% on a 1280 pixel wide window. Content must fit without "
+"horizontal scrolling (except tables, maps)."
+msgstr ""
+"1280 piksel genişliğinde bir pencerede %400 yakınlaştırın. İçerik yatay "
+"kaydırma gerektirmeden sığmalı (tablolar ve haritalar hariç)."
+
+msgid "Controls and icons have sufficient contrast"
+msgstr "Kontrollerin ve simgelerin kontrastı yeterli"
+
+msgid ""
+"Borders of fields, focus indicators and meaningful icons need 3:1 contrast "
+"against their surroundings."
+msgstr ""
+"Alan kenarlıkları, odak göstergeleri ve anlamlı simgeler çevreleriyle 3:1 "
+"kontrasta sahip olmalı."
+
+msgid "Text spacing can be increased"
+msgstr "Metin aralığı artırılabiliyor"
+
+msgid ""
+"With increased line, letter and word spacing (a text spacing bookmarklet), "
+"no text may be cut off or overlap."
+msgstr ""
+"Satır, harf ve sözcük aralığı artırıldığında (metin aralığı yer imi "
+"aracıyla) hiçbir metin kesilmemeli veya üst üste binmemeli."
+
+msgid "Content shown on hover or focus can be dismissed"
+msgstr "Üzerine gelince veya odaklanınca açılan içerik kapatılabiliyor"
+
+msgid ""
+"Tooltips and popups that appear on hover or focus must close with Escape, "
+"stay while the pointer is over them, and not disappear on their own."
+msgstr ""
+"Üzerine gelince veya odaklanınca açılan ipuçları ve açılır içerikler Escape "
+"ile kapanmalı, imleç üzerindeyken kalmalı ve kendiliğinden kaybolmamalı."
+
+msgid "All functions work with the keyboard"
+msgstr "Tüm işlevler klavyeyle çalışıyor"
+
+msgid ""
+"Complete the main tasks of the page (search, add to cart, sign up, pay) with"
+" the keyboard and NVDA only. Use live monitoring to record problems."
+msgstr ""
+"Sayfanın ana görevlerini (arama, sepete ekleme, üye olma, ödeme) yalnızca "
+"klavye ve NVDA ile tamamlayın. Sorunları kaydetmek için canlı izlemeyi "
+"kullanın."
+
+msgid "No keyboard trap"
+msgstr "Klavye tuzağı yok"
+
+msgid ""
+"Tab through the whole page, including embedded players, maps and chat "
+"widgets. Focus must always be able to move on."
+msgstr ""
+"Gömülü oynatıcılar, haritalar ve sohbet pencereleri dahil tüm sayfayı Tab "
+"ile dolaşın. Odak her zaman ilerleyebilmeli."
+
+msgid "Time limits can be extended"
+msgstr "Süre sınırları uzatılabiliyor"
+
+msgid ""
+"Is there a session timeout or countdown (payment, booking)? Users must be "
+"warned and able to extend it."
+msgstr ""
+"Oturum zaman aşımı veya geri sayım (ödeme, rezervasyon) var mı? Kullanıcı "
+"uyarılmalı ve süreyi uzatabilmeli."
+
+msgid "Moving content can be paused"
+msgstr "Hareketli içerik durdurulabiliyor"
+
+msgid ""
+"Carousels, sliders, tickers and animations that move for more than 5 seconds"
+" must have a pause or stop control."
+msgstr ""
+"5 saniyeden uzun süre hareket eden karuseller, kaydırıcılar, kayan yazılar "
+"ve animasyonlarda duraklatma veya durdurma kontrolü olmalı."
+
+msgid "Nothing flashes more than three times per second"
+msgstr "Saniyede üç kereden fazla yanıp sönen içerik yok"
+
+msgid ""
+"Ask a sighted colleague to check videos, animations and banners for flashing"
+" content."
+msgstr ""
+"Gören bir çalışma arkadaşınızdan videoları, animasyonları ve afişleri yanıp "
+"sönen içerik açısından kontrol etmesini isteyin."
+
+msgid "Focus order is logical"
+msgstr "Odak sırası mantıklı"
+
+msgid ""
+"Press Tab through the page. Does focus move in an order that matches the "
+"meaning and layout? Dialogs must receive focus when they open. Also test "
+"once with NVDA turned off (or ask a sighted keyboard user): in browse mode "
+"NVDA starts Tab from the reading cursor, which hides problems caused by "
+"positive tabindex values."
+msgstr ""
+"Sayfada Tab ile ilerleyin. Odak, anlama ve yerleşime uygun bir sırayla mı "
+"hareket ediyor? Açılan pencereler odağı almalı. Bir kez de NVDA kapalıyken "
+"test edin (ya da ekran okuyucu kullanmayan bir klavye kullanıcısından "
+"isteyin): tarama kipinde NVDA, Tab'ı okuma imlecinin bulunduğu yerden "
+"başlatır; bu da pozitif tabindex değerlerinden kaynaklanan sorunları gizler."
+
+msgid "Focus is visible"
+msgstr "Odak görünür"
+
+msgid ""
+"Ask a sighted colleague to Tab through the page: the focused element must "
+"always have a visible outline or highlight."
+msgstr ""
+"Gören bir çalışma arkadaşınızdan sayfada Tab ile ilerlemesini isteyin: "
+"odaklanan öğenin her zaman görünür bir çerçevesi veya vurgusu olmalı."
+
+msgid "Focus is not hidden"
+msgstr "Odak gizlenmiyor"
+
+msgid ""
+"While tabbing, the focused element must not be completely covered by sticky "
+"headers, cookie banners or chat buttons."
+msgstr ""
+"Tab ile ilerlerken odaklanan öğe sabit üst bilgiler, çerez bildirimleri veya"
+" sohbet butonları tarafından tamamen örtülmemeli."
+
+msgid "Targets are large enough"
+msgstr "Dokunma hedefleri yeterince büyük"
+
+msgid ""
+"On a touch screen, buttons and links must be at least 24 by 24 CSS pixels, "
+"or have enough space around them."
+msgstr ""
+"Dokunmatik ekranda butonlar ve bağlantılar en az 24×24 CSS pikseli olmalı ya"
+" da çevrelerinde yeterli boşluk bulunmalı."
+
+msgid "Focus does not change the context"
+msgstr "Odaklanma bağlamı değiştirmiyor"
+
+msgid ""
+"Moving focus to a field or button must not open a new page, submit a form or"
+" move focus elsewhere."
+msgstr ""
+"Bir alana veya butona odaklanmak yeni sayfa açmamalı, form göndermemeli veya"
+" odağı başka yere taşımamalı."
+
+msgid "Input does not unexpectedly change the context"
+msgstr "Girdi bağlamı beklenmedik şekilde değiştirmiyor"
+
+msgid ""
+"Changing a select, checkbox or field must not submit a form or navigate "
+"unless the user was told beforehand."
+msgstr ""
+"Bir seçim listesini, onay kutusunu veya alanı değiştirmek, kullanıcıya "
+"önceden söylenmedikçe formu göndermemeli veya sayfa değiştirmemeli."
+
+msgid "Errors are identified in text"
+msgstr "Hatalar metinle belirtiliyor"
+
+msgid ""
+"Submit the forms with empty and wrong values. Is each error described in "
+"text and announced by NVDA, next to the field?"
+msgstr ""
+"Formları boş ve yanlış değerlerle gönderin. Her hata alanın yanında metinle "
+"açıklanıyor ve NVDA tarafından duyuruluyor mu?"
+
+msgid "Error suggestions are given"
+msgstr "Hata için öneri veriliyor"
+
+msgid ""
+"When the system knows how to fix an error (date format, missing @), does the"
+" message say how?"
+msgstr ""
+"Sistem hatanın nasıl düzeltileceğini biliyorsa (tarih biçimi, eksik @), "
+"mesaj bunu söylüyor mu?"
+
+msgid "Important submissions can be reviewed or undone"
+msgstr "Önemli gönderimler gözden geçirilebiliyor veya geri alınabiliyor"
+
+msgid ""
+"For purchases, legal or financial submissions: can the user review, confirm "
+"or cancel before the final step?"
+msgstr ""
+"Satın alma, yasal veya mali gönderimlerde: kullanıcı son adımdan önce gözden"
+" geçirebiliyor, onaylayabiliyor veya iptal edebiliyor mu?"
+
+msgid "Information is not asked twice"
+msgstr "Bilgi iki kez istenmiyor"
+
+msgid ""
+"In multi-step flows, information already entered (address, e-mail) must be "
+"filled in or selectable, not typed again."
+msgstr ""
+"Çok adımlı akışlarda daha önce girilen bilgiler (adres, e-posta) yeniden "
+"yazdırılmamalı; doldurulmuş ya da seçilebilir olmalı."
+
+msgid "Login does not require a cognitive test"
+msgstr "Giriş bilişsel bir test gerektirmiyor"
+
+msgid ""
+"Sign-in must not rely only on remembering or transcribing (CAPTCHA, "
+"puzzles); password managers and paste must work."
+msgstr ""
+"Giriş yalnızca hatırlamaya veya yazıyı aktarmaya (CAPTCHA, bulmacalar) "
+"dayanmamalı; parola yöneticileri ve yapıştırma çalışmalı."
+
+msgid "Status messages are announced"
+msgstr "Durum mesajları duyuruluyor"
+
+msgid ""
+"Add to cart, apply a filter, submit a form: NVDA must announce the result "
+"(e.g. 'Added to cart', '24 results') without moving focus."
+msgstr ""
+"Sepete ekleyin, filtre uygulayın, form gönderin: NVDA sonucu odağı taşımadan"
+" duyurmalı (örneğin 'Sepete eklendi', '24 sonuç')."
+
+msgid ""
+"Manual checklist: {tested} of {total} tested ({passed} pass, {failed} fail, "
+"{na} not applicable)."
+msgstr ""
+"Elle denetim: {total} maddeden {tested} tanesi test edildi ({passed} geçti, "
+"{failed} kaldı, {na} uygulanamaz)."
+
+msgid "Failed in the manual checklist."
+msgstr "Elle denetim kontrol listesinde kaldı."
+
+msgid "All"
+msgstr "Tümü"
+
+msgid "Added manually"
+msgstr "Elle eklendi"
+
+msgid "Live monitoring"
+msgstr "Canlı izleme"
+
+msgid "New (compared with previous scan)"
+msgstr "Yeni (önceki taramaya göre)"
+
+msgid "Fixed (compared with previous scan)"
+msgstr "Düzelenler (önceki taramaya göre)"
+
+msgid "[New]"
+msgstr "[Yeni]"
+
+msgid "[Ignored]"
+msgstr "[Yoksayıldı]"
+
+msgid "[Manual]"
+msgstr "[Elle]"
+
+msgid "&Summary:"
+msgstr "Ö&zet:"
+
+msgid "&Details:"
+msgstr "&Ayrıntı:"
+
+msgid ""
+"All pages and manually added findings in this session will be removed. Save "
+"the report first if you need it. Continue?"
+msgstr ""
+"Oturumdaki tüm sayfalar ve elle eklenen bulgular silinecek. Raporu "
+"kaydetmediyseniz önce kaydedin. Devam edilsin mi?"
+
+msgid "New session"
+msgstr "Yeni oturum"
+
+msgid "Element &information:"
+msgstr "Öğe b&ilgisi:"
+
+msgid "&Title:"
+msgstr "&Başlık:"
+
+msgid "&Severity:"
+msgstr "Ö&nem derecesi:"
+
+msgid "&WCAG criterion (separate several with commas):"
+msgstr "&WCAG kriteri (birden fazlaysa virgülle):"
+
+msgid "&Problem:"
+msgstr "&Sorun:"
+
+msgid "Suggested &fix (optional):"
+msgstr "Ç&özüm önerisi (isteğe bağlı):"
+
+msgid "&Progress:"
+msgstr "&İlerleme:"
+
+msgid "C&riteria:"
+msgstr "K&riterler:"
+
+msgid "How to &test:"
+msgstr "Nasıl &test edilir:"
+
+msgid ""
+"&Note (shown in the report; for a failed item it becomes the problem "
+"description):"
+msgstr "&Not (raporda görünür; kalan maddelerde sorun açıklaması olur):"
+
+msgid "[Fixed]"
+msgstr "[Düzeldi]"
+
+msgid "[Live]"
+msgstr "[Canlı]"
+
+msgid "{count} elements"
+msgstr "{count} öğede"
+
+msgid "Severity:"
+msgstr "Önem:"
+
+msgid "Source:"
+msgstr "Kaynak:"
+
+msgid "Problem:"
+msgstr "Sorun:"
+
+msgid "Show &ignored findings"
+msgstr "&Yoksayılanları göster"
+
+msgid "&Results:"
+msgstr "So&nuçlar:"
+
+msgid "&Go to element"
+msgstr "Öğeye &git"
+
+msgid "&Copy to clipboard"
+msgstr "&Panoya kopyala"
+
+msgid "Ign&ore"
+msgstr "Y&oksay"
+
+msgid "Dele&te"
+msgstr "Si&l"
+
+msgid "&HTML report"
+msgstr "&HTML rapor"
+
+msgid "E&xport CSV"
+msgstr "&CSV dışa aktar"
+
+msgid "Manual chec&klist..."
+msgstr "Elle &denetim listesi..."
+
+msgid "&New session"
+msgstr "Yeni o&turum"
+
+msgid "Clos&e"
+msgstr "&Kapat"
+
+msgid "No page has been scanned in this session yet."
+msgstr "Oturumda henüz taranmış sayfa yok."
+
+msgid "Ignored"
+msgstr "Yoksayıldı"
+
+msgid "No longer ignored"
+msgstr "Yoksayma geri alındı"
+
+msgid "Finding deleted"
+msgstr "Bulgu silindi"
+
+msgid "New session started"
+msgstr "Yeni oturum başlatıldı"
+
+msgid "Add finding manually"
+msgstr "Elle bulgu ekle"
+
+msgid "Please enter a title for the finding."
+msgstr "Lütfen bulgu için bir başlık yazın."
+
+msgid "&Status"
+msgstr "&Durum"
+
+msgid "Status:"
+msgstr "Durum:"
+
+msgid "Location:"
+msgstr "Konum:"
+
+msgid "Element:"
+msgstr "Öğe:"
+
+msgid "Passed to NVDA:"
+msgstr "NVDA'ya iletilen:"
+
+msgid "In code:"
+msgstr "Kodda:"
+
+msgid ""
+"Affected elements: {count} (Go to element moves to the first one; see the "
+"inventory for all)."
+msgstr ""
+"Etkilenen öğeler: {count} (Öğeye git ilkine götürür; tümü için envantere "
+"bakın)."
+
+msgid "Fix:"
+msgstr "Çözüm:"
+
+msgid "&Page:"
+msgstr "&Sayfa:"
+
+msgid "&View:"
+msgstr "Gö&rünüm:"
+
+msgid "&Filter:"
+msgstr "&Filtre:"
+
+msgid "Findings ({count})"
+msgstr "Bulgular ({count})"
+
+msgid "Nothing to show in this view."
+msgstr "Bu görünümde gösterilecek bir şey yok."
+
+msgid "Und&o ignore"
+msgstr "Y&oksaymayı geri al"
+
+msgid "This finding is about the whole page; there is no element to go to."
+msgstr "Bu bulgu sayfanın geneliyle ilgili; gidilecek bir öğe yok."
+
+msgid "Page:"
+msgstr "Sayfa:"
+
+msgid "(nothing)"
+msgstr "(hiçbir bilgi yok)"
+
+msgid "(+{count} more)"
+msgstr "(+{count} sorun daha)"
+
+msgid "Including {count} added manually."
+msgstr "{count} elle eklenen bulgu dahil."
+
+msgid "Session: {pages} pages, {count} findings in total."
+msgstr "Oturum: {pages} sayfa, toplam {count} bulgu."
+
+msgid "Manual checklist - {page}"
+msgstr "Elle denetim kontrol listesi - {page}"
+
+msgid "{count} elements, {issues} of them with issues."
+msgstr "{count} öğe, {issues} tanesinde sorun var."
+
+msgid "Enter"
+msgstr "Enter"
+
+msgid "Space"
+msgstr "Boşluk"
+
+msgid "Escape"
+msgstr "Escape"
+
+msgid "Focus moved to an invisible element"
+msgstr "Odak görünmeyen bir öğeye gitti"
+
+msgid ""
+"Remove hidden elements from the tab order: use the hidden attribute or "
+"display:none, or add inert or tabindex=\"-1\" to the content of closed menus"
+" and off-screen panels."
+msgstr ""
+"Gizli öğeleri sekme sırasından çıkarın: hidden özniteliğini veya "
+"display:none kullanın ya da kapalı menülerin ve ekran dışındaki panellerin "
+"içeriğine inert veya tabindex=\"-1\" ekleyin."
+
+msgid "Tab order does not follow the reading order"
+msgstr "Sekme sırası okuma sırasıyla uyuşmuyor"
+
+msgid ""
+"Remove positive tabindex values and arrange the elements in the code in the "
+"order they should be used; use only tabindex=\"0\" or \"-1\"."
+msgstr ""
+"Pozitif tabindex değerlerini kaldırın ve öğeleri kodda kullanılacakları "
+"sıraya göre dizin; yalnızca tabindex=\"0\" veya \"-1\" kullanın."
+
+msgid "Possible keyboard trap"
+msgstr "Olası klavye tuzağı"
+
+msgid ""
+"Make sure Tab and Shift+Tab can move focus out of every component. Do not "
+"move focus back with script on blur or keydown; only modal dialogs may keep "
+"focus inside, and they must close with Escape."
+msgstr ""
+"Tab ve Shift+Tab ile her bileşenden çıkılabildiğinden emin olun. blur veya "
+"keydown olaylarında odağı betikle geri taşımayın; odağı içinde tutabilecek "
+"tek şey kalıcı (modal) pencerelerdir ve bunlar Escape ile kapanmalıdır."
+
+msgid "Arrow keys had no effect"
+msgstr "Ok tuşları etkisiz kaldı"
+
+msgid ""
+"Implement the keyboard pattern of the widget (WAI-ARIA Authoring Practices):"
+" move focus or selection with the arrow keys and update aria-selected / "
+"aria-checked / aria-valuenow."
+msgstr ""
+"Bileşenin klavye kalıbını uygulayın (WAI-ARIA Authoring Practices): ok "
+"tuşlarıyla odağı veya seçimi taşıyın ve aria-selected / aria-checked / aria-"
+"valuenow değerlerini güncelleyin."
+
+msgid "in focus mode (the key went straight to the browser)"
+msgstr "odak kipinde (tuş doğrudan tarayıcıya gitti)"
+
+msgid "in browse mode (NVDA activated the element)"
+msgstr "tarama kipinde (öğeyi NVDA etkinleştirdi)"
+
+msgid ""
+"Make the action work with the keyboard (use native elements: a button for "
+"actions, a form for search so Enter submits). If the result appears "
+"visually, update the page content accessibly or announce it with a live "
+"region (role=\"status\")."
+msgstr ""
+"İşlemi klavyeyle çalışır hale getirin (yerel öğeler kullanın: işlemler için "
+"buton, Enter ile gönderilmesi için arama alanını bir form içine alın). Sonuç"
+" yalnızca görsel olarak beliriyorsa sayfa içeriğini erişilebilir biçimde "
+"güncelleyin ya da canlı bölgeyle (role=\"status\") duyurun."
+
+msgid "Changing the selection changed the page"
+msgstr "Seçim değişince sayfa değişti"
+
+msgid ""
+"Do not navigate or submit on the change event. Apply the selection with a "
+"separate button (e.g. 'Apply' or 'Sort'), or tell the user beforehand that "
+"changing it opens a new page."
+msgstr ""
+"change olayında sayfa değiştirmeyin veya form göndermeyin. Seçimi ayrı bir "
+"butonla uygulayın ('Uygula' veya 'Sırala' gibi) ya da değiştirmenin yeni "
+"sayfa açacağını kullanıcıya önceden söyleyin."
+
+msgid "In a dialog"
+msgstr "Bir iletişim kutusunda"
+
+msgid "At the top of the page"
+msgstr "Sayfanın başında"
+
+msgid "Focusable element without a role or name"
+msgstr "Rolü ve adı olmayan odaklanabilir öğe"
+
+msgid ""
+"If it is interactive, use a native control or give it a role and an "
+"accessible name. If it is not, remove tabindex so it does not receive focus."
+msgstr ""
+"Etkileşimliyse yerel bir kontrol kullanın ya da ona rol ve erişilebilir ad "
+"verin. Değilse odak almaması için tabindex özniteliğini kaldırın."
+
+msgid "arrow key"
+msgstr "ok tuşu"
+
+msgid "Escape did not close the dialog or menu"
+msgstr "Escape pencereyi veya menüyü kapatmadı"
+
+msgid ""
+"Close the dialog or popup on Escape (keydown handler on the dialog) and "
+"return focus to the element that opened it. Native <dialog> opened with "
+"showModal() does this automatically."
+msgstr ""
+"Pencereyi veya açılır içeriği Escape ile kapatın (pencerede keydown olayı) "
+"ve odağı onu açan öğeye geri verin. showModal() ile açılan yerel <dialog> "
+"öğesi bunu kendiliğinden yapar."
+
+msgid "Show/hide button does not report its state"
+msgstr "Göster/gizle düğmesi durumunu bildirmiyor"
+
+msgid ""
+"Use a <button> with aria-expanded=\"false\" and set it to \"true\" while the"
+" content is shown; optionally aria-controls=\"panel-id\". For a heading-"
+"style accordion put the button inside the heading: <h3><button aria-"
+"expanded=\"false\">Shipping</button></h3>."
+msgstr ""
+"<button> kullanın, aria-expanded=\"false\" ekleyin ve içerik görünürken "
+"\"true\" yapın; isterseniz aria-controls=\"panel-id\" de ekleyin. Başlık "
+"biçimindeki akordeonlarda düğmeyi başlığın içine koyun: <h3><button aria-"
+"expanded=\"false\">Kargo</button></h3>."
+
+msgid "In a dialog under heading '{name}'"
+msgstr "'{name}' başlığı altındaki bir iletişim kutusunda"
+
+msgid "under heading '{name}'"
+msgstr "'{name}' başlığı altında"
+
+msgid ""
+"Tab moved focus to '{name}' ({role}), which is hidden, off-screen or has no "
+"size on screen. Keyboard users lose sight of where they are; screen reader "
+"users reach content that is not meant to be available."
+msgstr ""
+"Tab odağı '{name}' ({role}) öğesine taşıdı; bu öğe gizli, ekranın dışında ya"
+" da ekranda boyutu yok. Klavye kullanıcıları nerede olduklarını göremez; "
+"ekran okuyucu kullanıcıları kullanılmaması gereken içeriğe ulaşır."
+
+msgid ""
+"Tab moved focus from '{prev}' back to '{name}', which comes earlier on the "
+"page. Keyboard and screen reader users jump around the page and may skip "
+"fields. Usually caused by positive tabindex values (tabindex=\"1\" and up) "
+"or by script that moves focus."
+msgstr ""
+"Tab, odağı '{prev}' öğesinden sayfada daha önce gelen '{name}' öğesine geri "
+"taşıdı. Klavye ve ekran okuyucu kullanıcıları sayfada bir oraya bir buraya "
+"atlar ve alanları kaçırabilir. Genellikle pozitif tabindex değerlerinden "
+"(tabindex=\"1\" ve üzeri) ya da odağı taşıyan betiklerden kaynaklanır."
+
+msgid ""
+"After {count} Tab presses focus kept cycling between only {distinct} "
+"elements ({names}) outside any dialog. Keyboard users may be unable to leave"
+" this part of the page."
+msgstr ""
+"{count} kez Tab tuşuna basıldıktan sonra odak, herhangi bir pencerenin "
+"dışında yalnızca {distinct} öğe ({names}) arasında dönüp durdu. Klavye "
+"kullanıcıları sayfanın bu bölümünden çıkamayabilir."
+
+msgid ""
+"Arrow keys were pressed several times on '{name}' ({role}) in focus mode, "
+"but focus, selection and value did not change. Tabs, menus, radio groups, "
+"lists and sliders are expected to work with arrow keys."
+msgstr ""
+"Odak kipinde '{name}' ({role}) üzerinde ok tuşlarına birkaç kez basıldı, ama"
+" odak, seçim ve değer değişmedi. Sekmelerin, menülerin, radyo gruplarının, "
+"listelerin ve kaydırıcıların ok tuşlarıyla çalışması beklenir."
+
+msgid "Error message not linked to the field"
+msgstr "Hata mesajı alana bağlanmamış"
+
+msgid ""
+"Link the visible error text to the field: <input aria-invalid=\"true\" aria-"
+"describedby=\"email-error\"> <span id=\"email-error\">Enter a valid e-mail "
+"address</span>. Announce a summary of errors or move focus to the first "
+"invalid field."
+msgstr ""
+"Görünen hata metnini alana bağlayın: <input aria-invalid=\"true\" aria-"
+"describedby=\"eposta-hata\"> <span id=\"eposta-hata\">Geçerli bir e-posta "
+"adresi girin</span>. Hataların özetini duyurun ya da odağı ilk hatalı alana "
+"taşıyın."
+
+msgid "Focus lost after activation"
+msgstr "Etkinleştirmeden sonra odak kayboldu"
+
+msgid ""
+"After an action that removes or replaces the focused element (closing a "
+"dialog, deleting a row), move focus to a logical place with element.focus():"
+" the trigger button, the next item or the updated content."
+msgstr ""
+"Odaklı öğeyi kaldıran veya değiştiren bir işlemden sonra (pencereyi kapatma,"
+" satır silme) odağı element.focus() ile mantıklı bir yere taşıyın: "
+"tetikleyen butona, sonraki öğeye ya da güncellenen içeriğe."
+
+msgid "{key} had no effect"
+msgstr "{key} tuşu etkisiz kaldı"
+
+msgid ""
+"{key} was pressed on '{name}' {how}. Within {seconds} seconds nothing "
+"changed: no new page, no content update, no focus change and no state "
+"change. The action may not work with the keyboard, or its result is not "
+"conveyed to screen readers."
+msgstr ""
+"'{name}' üzerinde {how} {key} tuşuna basıldı. {seconds} saniye içinde hiçbir"
+" şey değişmedi: yeni sayfa açılmadı, içerik güncellenmedi, odak ve öğenin "
+"durumu değişmedi. İşlem klavyeyle çalışmıyor olabilir ya da sonucu ekran "
+"okuyucuya iletilmiyor."
+
+msgid ""
+"On '{name}' ({role}), the selection was changed with {key} and the page "
+"changed immediately (new page or address). Keyboard users who browse the "
+"options with the arrow keys leave the page without meaning to."
+msgstr ""
+"'{name}' ({role}) üzerinde seçim {key} ile değiştirildi ve sayfa hemen "
+"değişti (yeni sayfa veya adres). Seçenekler arasında ok tuşlarıyla gezinen "
+"klavye kullanıcıları istemeden sayfadan çıkar."
+
+msgid "Live monitoring: {title}. Finding recorded."
+msgstr "Canlı izleme: {title}. Bulgu kaydedildi."
+
+msgid ""
+"Tab moved focus to an element that is passed to NVDA only as '{role}', "
+"without a name. Users hear nothing meaningful and cannot tell what it does."
+msgstr ""
+"Tab odağı NVDA'ya yalnızca '{role}' olarak, adsız iletilen bir öğeye taşıdı."
+" Kullanıcılar anlamlı bir şey duymaz ve ne işe yaradığını anlayamaz."
+
+msgid "Focus did not move into the opened content"
+msgstr "Odak açılan içeriğe taşınmadı"
+
+msgid ""
+"Move focus into the opened menu or dialog, and return it to the trigger when"
+" it closes. For menus that stay closed, update aria-expanded."
+msgstr ""
+"Odağı açılan menüye veya pencereye taşıyın, kapanınca tetikleyen öğeye geri "
+"verin. Açılıp kapanan menülerde aria-expanded değerini güncelleyin."
+
+msgid ""
+"Escape was pressed in '{name}' ({role}). Within {seconds} seconds it did not"
+" close and nothing else changed. Keyboard and screen reader users expect "
+"Escape to close dialogs, menus and popups."
+msgstr ""
+"'{name}' ({role}) içinde Escape tuşuna basıldı. {seconds} saniye içinde "
+"kapanmadı ve başka hiçbir şey değişmedi. Klavye ve ekran okuyucu "
+"kullanıcıları Escape ile pencerelerin, menülerin ve açılır içeriklerin "
+"kapanmasını bekler."
+
+msgid ""
+"'{name}' shows content on one press and hides it on the next (like an "
+"accordion), but does not tell NVDA whether the content is expanded or "
+"collapsed."
+msgstr ""
+"'{name}' bir basışta içeriği gösteriyor, sonrakinde gizliyor (akordeon "
+"gibi), ama içeriğin açık mı kapalı mı olduğunu NVDA'ya bildirmiyor."
+
+msgid "Live monitoring: {title} (already recorded)."
+msgstr "Canlı izleme: {title} (zaten kayıtlı)."
+
+msgid ""
+"'{name}' became invalid after submitting, but no error description is linked"
+" to it (aria-describedby or aria-errormessage). Screen reader users hear "
+"that the field is invalid, not what is wrong."
+msgstr ""
+"'{name}' alanı gönderimden sonra geçersiz olarak işaretlendi, ama ona bağlı "
+"bir hata açıklaması yok (aria-describedby veya aria-errormessage). Ekran "
+"okuyucu kullanıcıları alanın geçersiz olduğunu duyar, neyin yanlış olduğunu "
+"duymaz."
+
+msgid ""
+"After pressing {key} on '{name}', focus fell back to the page itself. Screen"
+" reader and keyboard users lose their place and have to find the content "
+"again."
+msgstr ""
+"'{name}' üzerinde {key} tuşuna basıldıktan sonra odak sayfanın kendisine "
+"düştü. Ekran okuyucu ve klavye kullanıcıları bulundukları yeri kaybeder, "
+"içeriği yeniden aramak zorunda kalır."
+
+msgid ""
+"'{name}' opens a popup (menu or dialog). After pressing {key} new content "
+"appeared, but focus stayed on the trigger. Verify that keyboard users can "
+"reach the new content."
+msgstr ""
+"'{name}' bir açılır içerik (menü veya pencere) açıyor. {key} tuşuna "
+"basıldıktan sonra yeni içerik belirdi ama odak tetikleyen öğede kaldı. "
+"Klavye kullanıcılarının yeni içeriğe ulaşabildiğini doğrulayın."
+
+msgid "Automatic check"
+msgstr "Otomatik denetim"
+
+msgid "Summary"
+msgstr "Özet"
+
+msgid "Severity"
+msgstr "Önem"
+
+msgid "WCAG"
+msgstr "WCAG"
+
+msgid "Page"
+msgstr "Sayfa"
+
+msgid "Address"
+msgstr "Adres"
+
+msgid "Location"
+msgstr "Konum"
+
+msgid "Element"
+msgstr "Öğe"
+
+msgid "Passed to NVDA"
+msgstr "NVDA'ya iletilen"
+
+msgid "In code"
+msgstr "Kodda"
+
+msgid "Problem"
+msgstr "Sorun"
+
+msgid "Suggested fix"
+msgstr "Çözüm önerisi"
+
+msgid "Source"
+msgstr "Kaynak"
+
+msgid "Status"
+msgstr "Durum"
+
+msgid "Affected elements"
+msgstr "Etkilenen öğeler"
+
+msgid "{role}; accessible name: {name}"
+msgstr "{role}; erişilebilir ad: {name}"
+
+msgid "Only findings of severity {severity} and above are included."
+msgstr "Yalnızca {severity} ve üzeri önem derecesindeki bulgular dahildir."
+
+msgid "Expected / suggested fix:"
+msgstr "Beklenen / çözüm önerisi:"
+
+msgid "Technical attributes:"
+msgstr "Teknik öznitelikler:"
+
+msgid "New (not in the previous scan)"
+msgstr "Yeni (önceki taramada yoktu)"
+
+msgid "Also present in the previous scan"
+msgstr "Önceki taramada da vardı"
+
+msgid "Fixed"
+msgstr "Düzeldi"
+
+msgid "(empty)"
+msgstr "(boş)"
+
+msgid "Element inventory"
+msgstr "Öğe envanteri"
+
+msgid ""
+"All elements NVDA found on the page, with their accessible names. Use it to "
+"judge whether names really describe their purpose, for example image alt "
+"texts."
+msgstr ""
+"NVDA'nın sayfada bulduğu tüm öğeler ve erişilebilir adları. Adların amacı "
+"gerçekten anlatıp anlatmadığını, örneğin görsellerin alt metinlerini, "
+"buradan değerlendirebilirsiniz."
+
+msgid "{count} pages"
+msgstr "{count} sayfa"
+
+msgid "Accessibility audit report"
+msgstr "Erişilebilirlik denetim raporu"
+
+msgid "Issues by page and severity"
+msgstr "Sayfalara ve önem derecesine göre bulgular"
+
+msgid ""
+"The score (0-100) summarises the automatic findings: each issue lowers it by"
+" its severity weight (critical 8, serious 4, moderate 1.5, minor 0.5), and "
+"repeated occurrences lower it a little more. It helps to follow progress "
+"over time; it is not a measure of WCAG conformance."
+msgstr ""
+"Puan (0-100) otomatik bulguları özetler: her sorun puanı önem derecesinin "
+"ağırlığı kadar düşürür (kritik 8, ciddi 4, orta 1,5, düşük 0,5), tekrar eden"
+" örnekler biraz daha düşürür. İlerlemeyi zaman içinde izlemeye yarar; WCAG "
+"uyumluluğunun ölçüsü değildir."
+
+msgid ""
+"Automatic findings are based on the accessibility information NVDA received "
+"from the page; manually added findings come from the tester. Automatic "
+"checks catch only part of the issues; also apply the manual checklist at the"
+" end of the report."
+msgstr ""
+"Otomatik bulgular, NVDA'nın sayfadan aldığı erişilebilirlik bilgisine göre "
+"üretilmiştir; elle eklenen bulgular test eden kişiye aittir. Otomatik "
+"denetim sorunların yalnızca bir kısmını yakalar; raporun sonundaki elle "
+"kontrol listesi de uygulanmalıdır."
+
+msgid "Accessibility"
+msgstr "Erişilebilirlik"
+
+msgid "Issues:"
+msgstr "Sorunlar:"
+
+msgid "Scope"
+msgstr "Kapsam"
+
+msgid "Date"
+msgstr "Tarih"
+
+msgid "Tool"
+msgstr "Araç"
+
+msgid "Total"
+msgstr "Toplam"
+
+msgid "Score"
+msgstr "Puan"
+
+msgid "previous"
+msgstr "önceki"
+
+msgid "Issues by WCAG success criterion"
+msgstr "WCAG başarı kriterine göre bulgular"
+
+msgid "To be checked manually"
+msgstr "Elle kontrol edilmesi gerekenler"
+
+msgid ""
+"The following cannot be checked automatically and were not tested in the "
+"manual checklist. They must be tested by a person."
+msgstr ""
+"Aşağıdaki konular otomatik olarak denetlenemez ve elle denetim listesinde "
+"test edilmedi. Bir kişi tarafından test edilmelidir."
+
+msgid "Address:"
+msgstr "Adres:"
+
+msgid "Actual (passed to NVDA):"
+msgstr "Gerçekleşen (NVDA'ya iletilen):"
+
+msgid "Affected elements:"
+msgstr "Etkilenen öğeler:"
+
+msgid "Accessibility Auditor (NVDA) automatic check"
+msgstr "Erişilebilirlik Denetçisi (NVDA) otomatik denetimi"
+
+msgid "Issues"
+msgstr "Sorunlar"
+
+msgid "Accessibility report - {scope}"
+msgstr "Erişilebilirlik raporu - {scope}"
+
+msgid "Project"
+msgstr "Proje"
+
+msgid "Prepared by"
+msgstr "Hazırlayan"
+
+msgid "Criterion"
+msgstr "Kriter"
+
+msgid "Name"
+msgstr "Ad"
+
+msgid "No findings to report on this page."
+msgstr "Bu sayfada raporlanacak bulgu yok."
+
+msgid "Manual checklist"
+msgstr "Elle denetim kontrol listesi"
+
+msgid ""
+"{count} findings were marked as false positives or out of scope and are not "
+"included."
+msgstr ""
+"{count} bulgu yanlış pozitif veya kapsam dışı olarak işaretlendiği için "
+"rapora alınmadı."
+
+msgid "Note:"
+msgstr "Not:"
+
+msgid "Fixed since the previous scan"
+msgstr "Önceki taramadan bu yana düzelenler"
+
+msgid "Check"
+msgstr "Kontrol"
+
+msgid "Result"
+msgstr "Sonuç"
+
+msgid "Note"
+msgstr "Not"
+
+msgid "None found"
+msgstr "Bulunmadı"
+
+msgid "WCAG success criterion"
+msgstr "WCAG başarı kriteri"
+
+msgid "Show all"
+msgstr "Tümünü göster"
+
+msgid ""
+"The page is very large; only part of these element types was scanned: "
+"{types}."
+msgstr ""
+"Sayfa çok büyük olduğu için şu öğe türlerinin yalnızca bir kısmı tarandı: "
+"{types}."
+
+msgid "Critical"
+msgstr "Kritik"
+
+msgid "Serious"
+msgstr "Ciddi"
+
+msgid "Moderate"
+msgstr "Orta"
+
+msgid "Minor"
+msgstr "Düşük"
+
+msgid "Non-text Content"
+msgstr "Metin Dışı İçerik"
+
+msgid "Captions (Prerecorded)"
+msgstr "Altyazılar (Önceden Kaydedilmiş)"
+
+msgid "Audio Description (Prerecorded)"
+msgstr "Sesli Betimleme (Önceden Kaydedilmiş)"
+
+msgid "Info and Relationships"
+msgstr "Bilgi ve İlişkiler"
+
+msgid "Meaningful Sequence"
+msgstr "Anlamlı Sıra"
+
+msgid "Sensory Characteristics"
+msgstr "Duyusal Özellikler"
+
+msgid "Orientation"
+msgstr "Yönlendirme"
+
+msgid "Identify Input Purpose"
+msgstr "Girdi Amacını Belirleme"
+
+msgid "Use of Color"
+msgstr "Renk Kullanımı"
+
+msgid "Audio Control"
+msgstr "Ses Denetimi"
+
+msgid "Contrast (Minimum)"
+msgstr "Kontrast (Minimum)"
+
+msgid "Resize Text"
+msgstr "Metni Yeniden Boyutlandırma"
+
+msgid "Reflow"
+msgstr "Yeniden Akış"
+
+msgid "Non-text Contrast"
+msgstr "Metin Dışı Kontrast"
+
+msgid "Text Spacing"
+msgstr "Metin Aralığı"
+
+msgid "Content on Hover or Focus"
+msgstr "Üzerine Gelindiğinde veya Odaklanıldığında İçerik"
+
+msgid "Keyboard"
+msgstr "Klavye"
+
+msgid "No Keyboard Trap"
+msgstr "Klavye Tuzağı Yok"
+
+msgid "Timing Adjustable"
+msgstr "Ayarlanabilir Zamanlama"
+
+msgid "Pause, Stop, Hide"
+msgstr "Duraklat, Durdur, Gizle"
+
+msgid "Three Flashes or Below Threshold"
+msgstr "Üç Parlama veya Eşik Değerin Altında"
+
+msgid "Bypass Blocks"
+msgstr "Blokları Atlama"
+
+msgid "Page Titled"
+msgstr "Sayfa Başlığı"
+
+msgid "Focus Order"
+msgstr "Odak Sırası"
+
+msgid "Link Purpose (In Context)"
+msgstr "Bağlantı Amacı (Bağlamda)"
+
+msgid "Headings and Labels"
+msgstr "Başlıklar ve Etiketler"
+
+msgid "Focus Visible"
+msgstr "Odak Görünürlüğü"
+
+msgid "Focus Not Obscured (Minimum)"
+msgstr "Odak Gizlenmemiş (Minimum)"
+
+msgid "Label in Name"
+msgstr "Addaki Etiket"
+
+msgid "Target Size (Minimum)"
+msgstr "Hedef Boyutu (Minimum)"
+
+msgid "Language of Page"
+msgstr "Sayfanın Dili"
+
+msgid "Language of Parts"
+msgstr "Bölümlerin Dili"
+
+msgid "On Focus"
+msgstr "Odaklanma Sırasında"
+
+msgid "On Input"
+msgstr "Girdi Sırasında"
+
+msgid "Error Identification"
+msgstr "Hata Tanımlama"
+
+msgid "Labels or Instructions"
+msgstr "Etiketler veya Talimatlar"
+
+msgid "Error Suggestion"
+msgstr "Hata Önerisi"
+
+msgid "Error Prevention (Legal, Financial, Data)"
+msgstr "Hata Önleme (Yasal, Mali, Veri)"
+
+msgid "Redundant Entry"
+msgstr "Gereksiz Giriş"
+
+msgid "Accessible Authentication (Minimum)"
+msgstr "Erişilebilir Kimlik Doğrulama (Minimum)"
+
+msgid "Name, Role, Value"
+msgstr "Ad, Rol, Değer"
+
+msgid "Status Messages"
+msgstr "Durum Mesajları"
+
+msgid "Turkish"
+msgstr "Türkçe"
+
+msgid "English"
+msgstr "İngilizce"
+
+msgid ""
+"Connect the visible label with aria-labelledby, or add aria-label: <div "
+"role=\"slider\" aria-label=\"Price\" aria-valuenow=\"40\">."
+msgstr ""
+"Görünen etiketi aria-labelledby ile bağlayın ya da aria-label ekleyin: <div "
+"role=\"slider\" aria-label=\"Fiyat\" aria-valuenow=\"40\">."
+
+msgid ""
+"This document is not accessed through the browser's IAccessible2 layer (for "
+"example, Microsoft Edge in UI Automation mode, or another application). Page"
+" language, code locators, placeholder and clickable-element checks are not "
+"available. For full coverage, open the page in Firefox or Chrome, or set "
+"\"Use UI Automation to access Microsoft Edge and other Chromium based "
+"browser controls\" to \"Only when necessary\" in NVDA's Advanced settings."
+msgstr ""
+"Bu belgeye tarayıcının IAccessible2 katmanı üzerinden erişilmiyor (örneğin "
+"UI Automation kipindeki Microsoft Edge ya da başka bir uygulama). Sayfa "
+"dili, koddaki yer, yer tutucu ve tıklanabilir öğe denetimleri yapılamaz. Tam"
+" kapsam için sayfayı Firefox veya Chrome'da açın ya da NVDA Gelişmiş "
+"ayarlarında Microsoft Edge ve Chromium tabanlı tarayıcılar için UI "
+"Automation kullanımını \"Yalnızca gerektiğinde\" olarak ayarlayın."
+
+msgid "Usability (no WCAG criterion)"
+msgstr "Kullanılabilirlik (WCAG kriteri yok)"
+
+msgid "usability"
+msgstr "kullanılabilirlik"
+
+msgid "(no text)"
+msgstr "(metin yok)"
+
+msgid ""
+"Name the dialog after its heading: <div role=\"dialog\" aria-modal=\"true\" "
+"aria-labelledby=\"dlg-title\"><h2 id=\"dlg-title\">Choose a date</h2>."
+msgstr ""
+"İletişim kutusunu başlığıyla adlandırın: <div role=\"dialog\" aria-"
+"modal=\"true\" aria-labelledby=\"dlg-baslik\"><h2 id=\"dlg-baslik\">Tarih "
+"seçin</h2>."
+
+msgid ""
+"Put the visible tab text inside the element with role=\"tab\", or add aria-"
+"label to icon-only tabs."
+msgstr ""
+"Sekmenin görünen metnini role=\"tab\" olan öğenin içine koyun; yalnızca "
+"simgeden oluşan sekmelere aria-label ekleyin."
+
+msgid "Name the tree: <ul role=\"tree\" aria-label=\"Categories\">."
+msgstr "Ağacı adlandırın: <ul role=\"tree\" aria-label=\"Kategoriler\">."
+
+msgid ""
+"Name the progress bar: <div role=\"progressbar\" aria-label=\"Upload "
+"progress\" aria-valuenow=\"40\">."
+msgstr ""
+"İlerleme çubuğunu adlandırın: <div role=\"progressbar\" aria-label=\"Yükleme"
+" durumu\" aria-valuenow=\"40\">."
+
+msgid "No issues found by the automatic check."
+msgstr "Otomatik denetimde sorun bulunamadı."
+
+msgid "Headings"
+msgstr "Başlıklar"
+
+msgid "Landmarks"
+msgstr "Bölgeler (landmark)"
+
+msgid "Links"
+msgstr "Bağlantılar"
+
+msgid "Buttons"
+msgstr "Butonlar"
+
+msgid "Form fields"
+msgstr "Form alanları"
+
+msgid "Images"
+msgstr "Görseller"
+
+msgid "Tables"
+msgstr "Tablolar"
+
+msgid "Frames"
+msgstr "Çerçeveler"
+
+msgid "Widgets (sliders, tabs, trees, dialogs, radio buttons)"
+msgstr ""
+"Bileşenler (kaydırıcılar, sekmeler, ağaçlar, iletişim kutuları, seçenek "
+"düğmeleri)"
+
+msgid "Clickable elements without a role"
+msgstr "Rolü olmayan tıklanabilir öğeler"
+
+msgid "(no name)"
+msgstr "(adsız)"
+
+msgid ""
+"The link has no accessible name. NVDA only says 'link'; where it goes is "
+"unclear."
+msgstr ""
+"Bağlantının erişilebilir adı yok. NVDA yalnızca 'bağlantı' der; nereye "
+"gittiği anlaşılmaz."
+
+msgid ""
+"An element that works on click is passed to the screen reader as '{role}'; "
+"it has no button, link or checkbox role. Text: {text}. It may be a custom "
+"control (eye icon, custom checkbox, card); verify manually."
+msgstr ""
+"Tıklama ile çalışan bir öğe ekran okuyucuya '{role}' olarak iletiliyor; "
+"buton, bağlantı veya onay kutusu rolü yok. Metni: {text}. Özel bir kontrol "
+"(göz ikonu, özel onay kutusu, kart) olabilir; elle doğrulayın."
+
+msgid ""
+"An element that works on click is passed to the screen reader as '{role}'; "
+"it has no button, link or checkbox role and cannot be focused with the "
+"keyboard. Text: {text}. It may be a custom control (eye icon, custom "
+"checkbox, card); verify manually."
+msgstr ""
+"Tıklama ile çalışan bir öğe ekran okuyucuya '{role}' olarak iletiliyor; "
+"buton, bağlantı veya onay kutusu rolü yok ve klavyeyle odaklanamıyor. Metni:"
+" {text}. Özel bir kontrol (göz ikonu, özel onay kutusu, kart) olabilir; elle"
+" doğrulayın."
+
+msgid "Score {score} of 100 (previous scan {previous})."
+msgstr "Puan 100 üzerinden {score} (önceki tarama {previous})."
+
+msgid ""
+"{count} elements changed or disappeared while the page was being read (for "
+"example in moving carousels) and were not checked. Scan again when the page "
+"is still to include them."
+msgstr ""
+"{count} öğe sayfa okunurken değişti veya kayboldu (örneğin hareket eden "
+"karusellerde) ve denetlenmedi. Bunları da kapsamak için sayfa durgunken "
+"yeniden tarayın."
+
+msgid "Carousel without a pause button"
+msgstr "Duraklatma düğmesi olmayan karusel"
+
+msgid ""
+"Do not rotate automatically, or add a visible pause button at the start of "
+"the carousel and stop rotation while it has keyboard focus or the mouse is "
+"over it."
+msgstr ""
+"Slaytları kendiliğinden döndürmeyin ya da karuselin başına görünür bir "
+"duraklatma düğmesi ekleyin; klavye odağı veya fare karuselin üzerindeyken "
+"dönmeyi durdurun."
+
+msgid "{count} issues found: {parts}."
+msgstr "{count} sorun bulundu: {parts}."
+
+msgid "(no alt text)"
+msgstr "(alt metin yok)"
+
+msgid "Page has no title"
+msgstr "Sayfa başlığı yok"
+
+msgid ""
+"The page has no title. Screen reader users cannot identify it among tabs and"
+" windows."
+msgstr ""
+"Sayfanın bir başlığı (title) yok. Ekran okuyucu kullanıcıları sekmeler ve "
+"pencereler arasında sayfayı tanıyamaz."
+
+msgid ""
+"Add a title that describes the page inside <head>: <title>Cart - Shop "
+"name</title>"
+msgstr ""
+"<head> içine sayfayı tanımlayan bir başlık ekleyin: <title>Sepetim - Mağaza "
+"Adı</title>"
+
+msgid "Page language is not passed to NVDA"
+msgstr "Sayfa dili NVDA'ya iletilmiyor"
+
+msgid "The page has no headings"
+msgstr "Sayfada hiç başlık yok"
+
+msgid ""
+"No heading elements were found. Screen reader users cannot move between "
+"sections with the H key."
+msgstr ""
+"Sayfada başlık öğesi bulunamadı. Ekran okuyucu kullanıcıları H tuşuyla "
+"bölümler arasında gezinemez."
+
+msgid ""
+"Mark text that looks like a heading with <h1>–<h6>. The main heading of the "
+"page should be <h1>."
+msgstr ""
+"Görsel olarak başlık olan metinleri <h1>–<h6> ile işaretleyin. Sayfanın ana "
+"başlığı <h1> olsun."
+
+msgid "No level 1 heading (H1)"
+msgstr "Birinci seviye başlık (H1) yok"
+
+msgid ""
+"The page has no H1. Users have trouble finding where the main content "
+"starts."
+msgstr ""
+"Sayfada H1 yok. Kullanıcılar ana içeriğin başladığı yeri bulmakta zorlanır."
+
+msgid "Mark the main heading of the page with <h1>."
+msgstr "Sayfanın ana başlığını <h1> ile işaretleyin."
+
+msgid "The page has no landmarks"
+msgstr "Sayfada hiç bölge (landmark) yok"
+
+msgid ""
+"No landmarks were found. Users cannot jump between the main regions with the"
+" D key."
+msgstr ""
+"Sayfada landmark bulunamadı. Kullanıcılar D tuşuyla ana bölgeler arasında "
+"atlayamaz."
+
+msgid ""
+"Build the page skeleton with semantic elements: <header>, <nav>, <main>, "
+"<footer>."
+msgstr ""
+"Sayfa iskeletini anlamsal etiketlerle kurun: <header>, <nav>, <main>, "
+"<footer>."
+
+msgid "No main content region (main)"
+msgstr "Ana içerik bölgesi (main) yok"
+
+msgid ""
+"There are landmarks but no main region. Users cannot jump straight to the "
+"content."
+msgstr ""
+"Landmark'lar var ama ana içerik bölgesi yok. Kullanıcılar doğrudan içeriğe "
+"atlayamaz."
+
+msgid "Wrap the main content in <main> (one per page)."
+msgstr "Ana içeriği <main> içine alın (sayfada bir tane olmalı)."
+
+msgid "Clickable element without a role (possible custom control)"
+msgstr "Rolü olmayan tıklanabilir öğe (olası özel kontrol)"
+
+msgid ""
+"Prefer native elements: <button type=\"button\">, <a href>, <input "
+"type=\"checkbox\">. If a custom element is required, add the right role "
+"(role=\"button\" / role=\"checkbox\" with aria-checked), an accessible name,"
+" tabindex=\"0\" and Enter/Space key support."
+msgstr ""
+"Mümkünse yerel öğe kullanın: <button type=\"button\">, <a href>, <input "
+"type=\"checkbox\">. Özel öğe zorunluysa uygun rol (role=\"button\" / aria-"
+"checked ile role=\"checkbox\"), erişilebilir ad, tabindex=\"0\" ve "
+"Enter/Boşluk tuşu desteği ekleyin."
+
+msgid "Consent text found, but no checkbox"
+msgstr "Onay metni var ama onay kutusu bulunamadı"
+
+msgid ""
+"Use a native checkbox: <input type=\"checkbox\" id=\"terms\"> <label "
+"for=\"terms\">I have read and accept the terms</label>. If a custom element "
+"is required, add role=\"checkbox\", aria-checked, tabindex=\"0\" and Space "
+"key support."
+msgstr ""
+"Yerel onay kutusu kullanın: <input type=\"checkbox\" id=\"sozlesme\"> <label"
+" for=\"sozlesme\">Üyelik sözleşmesini okudum, kabul ediyorum</label>. Özel "
+"öğe zorunluysa role=\"checkbox\", aria-checked, tabindex=\"0\" ve Boşluk "
+"tuşu desteği ekleyin."
+
+msgid "Search field's name does not say it is for searching"
+msgstr "Arama alanının adı arama için olduğunu söylemiyor"
+
+msgid ""
+"Give the field a fixed name that says what it does, independent of the "
+"placeholder: <input type=\"search\" aria-label=\"Search products\" "
+"placeholder=\"Xiaomi 18 Pro...\">, or a visible <label>."
+msgstr ""
+"Alana yer tutucudan bağımsız, ne işe yaradığını söyleyen sabit bir ad verin:"
+" <input type=\"search\" aria-label=\"Ürün ara\" placeholder=\"Xiaomi 18 "
+"Pro...\">, ya da görünür bir <label> ekleyin."
+
+msgid "Search field is not inside a form (Enter may not search)"
+msgstr "Arama alanı bir form içinde değil (Enter ile arama çalışmayabilir)"
+
+msgid ""
+"Put the field and its button in a form: <form role=\"search\" "
+"action=\"/search\"><input type=\"search\" name=\"q\" aria-label=\"Search "
+"products\"><button type=\"submit\">Search</button></form>. If the search "
+"runs with JavaScript, handle the form's submit event instead of the button's"
+" click."
+msgstr ""
+"Alanı ve butonunu bir form içine alın: <form role=\"search\" "
+"action=\"/ara\"><input type=\"search\" name=\"q\" aria-label=\"Ürün "
+"ara\"><button type=\"submit\">Ara</button></form>. Arama JavaScript ile "
+"yapılıyorsa butonun click olayı yerine formun submit olayını kullanın."
+
+msgid "Score {score} of 100."
+msgstr "Puan 100 üzerinden {score}."
+
+msgid ""
+"The browser filled in an automatic description ('{auto}'); it does not come "
+"from the page and is not available to every user."
+msgstr ""
+"Tarayıcı otomatik bir açıklama ekledi ('{auto}'); bu açıklama sayfadan "
+"gelmiyor ve her kullanıcıda bulunmaz."
+
+msgid "{role} without a name"
+msgstr "Adı olmayan {role}"
+
+msgid "Current value is not reported"
+msgstr "Geçerli değer bildirilmiyor"
+
+msgid ""
+"Set aria-valuenow, aria-valuemin and aria-valuemax and update aria-valuenow "
+"on every change. If the number alone is unclear, add aria-valuetext=\"250 "
+"TL\"."
+msgstr ""
+"aria-valuenow, aria-valuemin ve aria-valuemax ekleyin ve her değişiklikte "
+"aria-valuenow değerini güncelleyin. Sayı tek başına anlaşılmıyorsa aria-"
+"valuetext=\"250 TL\" ekleyin."
+
+msgid "No tab is marked as selected"
+msgstr "Hiçbir sekme seçili olarak işaretlenmemiş"
+
+msgid ""
+"Set aria-selected=\"true\" on the active tab and aria-selected=\"false\" on "
+"the others, and update it when the user switches tabs."
+msgstr ""
+"Etkin sekmeye aria-selected=\"true\", diğerlerine aria-selected=\"false\" "
+"verin ve kullanıcı sekme değiştirdiğinde güncelleyin."
+
+msgid "Radio buttons without a group label"
+msgstr "Grup etiketi olmayan seçenek düğmeleri"
+
+msgid ""
+"Wrap them in <fieldset> with a <legend> that states the question, or use "
+"<div role=\"radiogroup\" aria-labelledby=\"question-id\">."
+msgstr ""
+"Düğmeleri soruyu belirten bir <legend> ile <fieldset> içine alın ya da <div "
+"role=\"radiogroup\" aria-labelledby=\"soru-id\"> kullanın."
+
+msgid "Empty table header cell"
+msgstr "Boş tablo başlık hücresi"
+
+msgid ""
+"A header cell has no text. NVDA announces cells in this column or row "
+"without a header, or with an empty one."
+msgstr ""
+"Bir başlık hücresinde metin yok. NVDA bu sütun veya satırdaki hücreleri "
+"başlıksız ya da boş başlıkla okur."
+
+msgid ""
+"Put text in the header cell. If the column only holds actions, use a "
+"visually hidden text such as <th><span class=\"visually-"
+"hidden\">Actions</span></th>. An empty corner cell can be a <td>."
+msgstr ""
+"Başlık hücresine metin yazın. Sütunda yalnızca işlem düğmeleri varsa görsel "
+"olarak gizli bir metin kullanın: <th><span class=\"visually-"
+"hidden\">İşlemler</span></th>. Boş köşe hücresi <td> olabilir."
+
+msgid "This issue occurs on {count} elements of the page."
+msgstr "Bu sorun sayfada {count} öğede görülüyor."
+
+msgid "{count} issues found on {total} elements: {parts}."
+msgstr "{total} öğede {count} sorun bulundu: {parts}."
+
+msgid "has header cells"
+msgstr "başlık hücreleri var"
+
+msgid "no header cells"
+msgstr "başlık hücresi yok"
+
+msgid "headers not verified"
+msgstr "başlıklar doğrulanamadı"
+
+msgid "Page language passed to NVDA does not match the content"
+msgstr "NVDA'ya iletilen sayfa dili içerikle uyuşmuyor"
+
+msgid "Image without alternative text"
+msgstr "Alternatif metni olmayan görsel"
+
+msgid ""
+"If it carries information, add meaningful alt text: <img src=\"...\" "
+"alt=\"Red leather bag\">. If it is decorative, use an empty alt (alt=\"\") "
+"so screen readers skip it."
+msgstr ""
+"Bilgi taşıyorsa anlamlı bir alt metin ekleyin: <img src=\"...\" "
+"alt=\"Kırmızı deri çanta\">. Yalnızca süs amaçlıysa boş alt verin (alt=\"\")"
+" ki ekran okuyucu atlasın."
+
+msgid "The image inside it has no alternative text either."
+msgstr "İçindeki görselin de alternatif metni yok."
+
+msgid "Link without a name"
+msgstr "Adı olmayan bağlantı"
+
+msgid ""
+"Give the link visible text. For icon links: <a href=\"/cart\" aria-"
+"label=\"My cart\">...</a> or give the image inside it alt text."
+msgstr ""
+"Bağlantıya görünür metin ekleyin. İkon bağlantısıysa: <a href=\"/sepet\" "
+"aria-label=\"Sepetim\">...</a> ya da içindeki görsele alt metin verin."
+
+msgid "Link used as a button"
+msgstr "Buton gibi kullanılan bağlantı"
+
+msgid "Link text is unclear"
+msgstr "Anlamı belirsiz bağlantı metni"
+
+msgid ""
+"Rewrite the text to describe the purpose (\"Read the shipping conditions\") "
+"or complete it with aria-label: <a href=\"...\" aria-label=\"Read more about"
+" shipping conditions\">Read more</a>"
+msgstr ""
+"Metni amacı anlatacak şekilde değiştirin (\"Kargo koşullarını okuyun\" gibi)"
+" veya aria-label ile tamamlayın: <a href=\"...\" aria-label=\"Kargo "
+"koşulları hakkında devamını oku\">Devamı</a>"
+
+msgid "Links with the same text go to different places"
+msgstr "Aynı metinli bağlantılar farklı yerlere gidiyor"
+
+msgid ""
+"Make each link text distinguish its destination, or differentiate them with "
+"aria-label."
+msgstr ""
+"Her bağlantının metnini hedefini ayırt edecek şekilde farklılaştırın veya "
+"aria-label ile ayırın."
+
+msgid "Button without a name"
+msgstr "Adı olmayan buton"
+
+msgid ""
+"The button has no accessible name. NVDA only says 'button'; what it does is "
+"unclear."
+msgstr ""
+"Butonun erişilebilir adı yok. NVDA yalnızca 'buton' der; ne yaptığı "
+"anlaşılmaz."
+
+msgid ""
+"Add visible text, or use aria-label on icon buttons: <button aria-"
+"label=\"Search\"><svg aria-hidden=\"true\">...</svg></button>"
+msgstr ""
+"Görünür metin ekleyin veya ikon butonlarda aria-label kullanın: <button "
+"aria-label=\"Ara\"><svg aria-hidden=\"true\">...</svg></button>"
+
+msgid "Form field without a label"
+msgstr "Etiketi olmayan form alanı"
+
+msgid ""
+"Associate a visible label: <label for=\"email\">E-mail</label> <input "
+"id=\"email\" type=\"email\">. A placeholder alone does not replace a label."
+msgstr ""
+"Görünür bir etiket bağlayın: <label for=\"eposta\">E-posta</label> <input "
+"id=\"eposta\" type=\"email\">. Yer tutucu (placeholder) tek başına etiket "
+"yerine geçmez."
+
+msgid "Field label comes only from the placeholder"
+msgstr "Alan etiketi yalnızca yer tutucudan geliyor"
+
+msgid ""
+"Add a visible <label> element; use the placeholder only for an example "
+"value."
+msgstr ""
+"Görünür bir <label> öğesi ekleyin; yer tutucuyu yalnızca örnek değer için "
+"kullanın."
+
+msgid "Several fields share the same label"
+msgstr "Birden fazla alan aynı etiketi taşıyor"
+
+msgid ""
+"Make the labels unique (e.g. 'Billing address' and 'Delivery address') or "
+"group them with fieldset/legend."
+msgstr ""
+"Etiketleri benzersiz yapın ('Fatura adresi' ve 'Teslimat adresi' gibi) veya "
+"fieldset/legend ile gruplayın."
+
+msgid "Empty heading"
+msgstr "Boş başlık"
+
+msgid ""
+"Add text to the heading, or remove the <h*> tag if it is not a heading."
+msgstr "Başlığa metin ekleyin ya da başlık değilse <h*> etiketini kaldırın."
+
+msgid "Heading level skipped"
+msgstr "Başlık seviyesi atlanmış"
+
+msgid ""
+"Use heading levels in order (H3 under H2). Change the look with CSS, not the"
+" level."
+msgstr ""
+"Başlık seviyelerini sırayla kullanın (H2'nin altında H3 gibi). Görünüm için "
+"seviyeyi değil CSS'i değiştirin."
+
+msgid "Repeated landmarks without labels"
+msgstr "Etiketsiz tekrar eden bölgeler"
+
+msgid ""
+"Give each one a label: <nav aria-label=\"Main menu\">, <nav aria-"
+"label=\"Footer links\">."
+msgstr ""
+"Her birine bir etiket verin: <nav aria-label=\"Ana menü\">, <nav aria-"
+"label=\"Alt bilgi bağlantıları\">."
+
+msgid "Data table without header cells"
+msgstr "Başlık hücresi olmayan veri tablosu"
+
+msgid ""
+"No column or row headers were found. NVDA cannot say which column a cell "
+"belongs to."
+msgstr ""
+"Tabloda sütun veya satır başlığı bulunamadı. NVDA hücreleri okurken hangi "
+"sütunda olunduğunu söyleyemez."
+
+msgid ""
+"Mark header cells with <th>: <th scope=\"col\">Price</th>. If the table is "
+"only for layout, use role=\"presentation\"."
+msgstr ""
+"Başlık hücrelerini <th> ile işaretleyin: <th scope=\"col\">Fiyat</th>. Tablo"
+" yalnızca yerleşim içinse role=\"presentation\" verin."
+
+msgid "Frame (iframe) without a title"
+msgstr "Başlığı olmayan çerçeve (iframe)"
+
+msgid ""
+"The frame has no accessible name. Users must enter it without knowing what "
+"it contains."
+msgstr ""
+"Çerçevenin erişilebilir adı yok. Kullanıcı içinde ne olduğunu bilmeden "
+"girmek zorunda kalır."
+
+msgid ""
+"Give the frame a title that describes its content: <iframe src=\"...\" "
+"title=\"Store location map\"></iframe>"
+msgstr ""
+"Çerçeveye içeriğini anlatan bir title verin: <iframe src=\"...\" "
+"title=\"Mağaza konum haritası\"></iframe>"
+
+msgid "element"
+msgstr "öğe"
+
+msgid "Tree branch does not report expanded/collapsed"
+msgstr "Ağaç dalı açık/kapalı durumunu bildirmiyor"
+
+msgid ""
+"Add aria-expanded=\"true\" or \"false\" to tree items that have children, "
+"and update it when the branch opens or closes."
+msgstr ""
+"Alt öğeleri olan ağaç öğelerine aria-expanded=\"true\" veya \"false\" "
+"ekleyin ve dal açılıp kapandığında güncelleyin."
+
+msgid ""
+"The page contains a carousel or slideshow{count}, but no pause or stop "
+"button was found. If it moves on its own for more than 5 seconds, users must"
+" be able to stop it; moving content also changes what NVDA reads."
+msgstr ""
+"Sayfada bir karusel veya slayt gösterisi var{count}, ama duraklatma ya da "
+"durdurma düğmesi bulunamadı. 5 saniyeden uzun süre kendiliğinden hareket "
+"ediyorsa kullanıcılar durdurabilmeli; hareket eden içerik NVDA'nın okuduğunu"
+" da değiştirir."
+
+msgid "after field '{name}'"
+msgstr "'{name}' alanından sonra"
+
+msgid "after button '{name}'"
+msgstr "'{name}' butonundan sonra"
+
+msgid ""
+"No language information reached NVDA, although the content appears to be "
+"{lang}. The lang attribute is probably missing; speech synthesizers may read"
+" the page with the wrong pronunciation."
+msgstr ""
+"İçerik {lang} görünmesine rağmen NVDA'ya hiçbir dil bilgisi ulaşmadı. lang "
+"özniteliği muhtemelen eksik; ses sentezleyiciler sayfayı yanlış telaffuzla "
+"okuyabilir."
+
+msgid "Declare the page language on the html element: <html lang=\"{code}\">"
+msgstr "Sayfa dilini html öğesinde belirtin: <html lang=\"{code}\">"
+
+msgid ""
+"The image has no accessible name. NVDA only says 'graphic'; its content is "
+"not conveyed."
+msgstr ""
+"Görselin erişilebilir adı yok. NVDA yalnızca 'grafik' der; içeriği "
+"aktarılmaz."
+
+msgid "Alternative text looks like a file name"
+msgstr "Alternatif metin dosya adı gibi"
+
+msgid ""
+"Replace the file name with alt text that describes the content or purpose of"
+" the image."
+msgstr ""
+"Dosya adı yerine görselin içeriğini veya işlevini anlatan bir alt metin "
+"yazın."
+
+msgid "Button name does not describe its purpose"
+msgstr "Buton adı amacını anlatmıyor"
+
+msgid ""
+"Give a name that states the action: <button aria-label=\"Close "
+"dialog\">×</button>"
+msgstr ""
+"Eylemi belirten bir ad verin: <button aria-label=\"Pencereyi "
+"kapat\">×</button>"
+
+msgid "First heading: '{name}'"
+msgstr "İlk başlık: '{name}'"
+
+msgid ""
+"There is no checkbox passed to the screen reader near the text '{text}'. The"
+" box is probably a custom element without a role; the user cannot give "
+"consent and cannot complete the flow."
+msgstr ""
+"'{text}' metninin yakınında ekran okuyucuya iletilen bir onay kutusu "
+"(checkbox) yok. Kutu muhtemelen rolü olmayan özel bir öğe; kullanıcı onay "
+"veremez ve akışı tamamlayamaz."
+
+msgid "Name looks like a developer identifier"
+msgstr "Ad, geliştirici tanımlayıcısına benziyor"
+
+msgid ""
+"Give a name that describes the purpose for people, e.g. aria-label=\"Add to "
+"cart\" instead of \"add-icon\". For decorative images use alt=\"\"."
+msgstr ""
+"İnsanlar için amacı anlatan bir ad verin; örneğin \"add-icon\" yerine aria-"
+"label=\"Sepete ekle\". Süs amaçlı görsellerde alt=\"\" kullanın."
+
+msgid "Label language differs from the page language"
+msgstr "Etiketin dili sayfanın diliyle uyuşmuyor"
+
+msgid ""
+"Translate the label into the page language (for example, the aria-label of a"
+" \"Show password\" button). If it must stay in English, add lang=\"en\" to "
+"the element."
+msgstr ""
+"Etiketi sayfanın diline çevirin (örneğin \"Show password\" butonunun aria-"
+"label değeri \"Şifreyi göster\" olmalı). İngilizce kalması gerekiyorsa öğeye"
+" lang=\"en\" ekleyin."
+
+msgid ""
+"NVDA announces this search field as '{name}'. Users hear this text instead "
+"of 'search' and cannot tell that the field is the site search. This often "
+"happens when a changing campaign text is used as the placeholder and there "
+"is no label."
+msgstr ""
+"NVDA bu arama alanını '{name}' olarak okuyor. Kullanıcılar 'arama' yerine bu"
+" metni duyar ve alanın site araması olduğunu anlayamaz. Bu durum genellikle "
+"değişen bir kampanya metni yer tutucu olarak kullanıldığında ve etiket "
+"olmadığında ortaya çıkar."
+
+msgid ""
+"The search field '{name}' is not inside a <form> element. Browsers submit "
+"with Enter only inside a form, so Enter works only if the site handles it "
+"with its own script. Keyboard and screen reader users usually press Enter "
+"after typing; verify it with live monitoring."
+msgstr ""
+"'{name}' arama alanı bir <form> öğesi içinde değil. Tarayıcılar Enter ile "
+"göndermeyi yalnızca form içinde yapar; bu yüzden Enter ancak site bunu kendi"
+" koduyla ele alıyorsa çalışır. Klavye ve ekran okuyucu kullanıcıları "
+"yazdıktan sonra genellikle Enter'a basar; canlı izlemeyle doğrulayın."
+
+msgid "Accessible name does not contain the visible text"
+msgstr "Erişilebilir ad görünen metni içermiyor"
+
+msgid ""
+"Start the accessible name with the visible text, or remove aria-label so the"
+" visible text is used: visible \"Send\" -> aria-label=\"Send message\", not "
+"aria-label=\"Submit form\"."
+msgstr ""
+"Erişilebilir adı görünen metinle başlatın ya da görünen metnin kullanılması "
+"için aria-label özniteliğini kaldırın: görünen metin \"Gönder\" ise aria-"
+"label=\"Mesajı gönder\" olmalı, aria-label=\"Submit form\" değil."
+
+msgid "Open/closed state of a popup is not reported"
+msgstr "Açılır öğenin açık/kapalı durumu bildirilmiyor"
+
+msgid ""
+"Add aria-expanded=\"false\" to the trigger and switch it to \"true\" while "
+"the popup is open: <button aria-haspopup=\"listbox\" aria-"
+"expanded=\"false\">Sort</button>."
+msgstr ""
+"Tetikleyen öğeye aria-expanded=\"false\" ekleyin ve açılır içerik açıkken "
+"\"true\" yapın: <button aria-haspopup=\"listbox\" aria-"
+"expanded=\"false\">Sırala</button>."
+
+msgid "NVDA announces only '{role}'. Users cannot tell what it is for."
+msgstr ""
+"NVDA yalnızca '{role}' diyor. Kullanıcılar bu öğenin ne işe yaradığını "
+"anlayamaz."
+
+msgid ""
+"'{name}' ({role}) does not tell NVDA its current value. Users cannot hear "
+"where it is set or whether their arrow key presses changed it."
+msgstr ""
+"'{name}' ({role}) geçerli değerini NVDA'ya bildirmiyor. Kullanıcılar neye "
+"ayarlandığını ya da ok tuşlarının değeri değiştirip değiştirmediğini "
+"duyamaz."
+
+msgid ""
+"A tab list with {count} tabs (first: '{name}') does not mark any tab as "
+"selected. NVDA cannot say which tab's content is shown."
+msgstr ""
+"{count} sekmeli bir sekme listesi (ilki: '{name}') hiçbir sekmeyi seçili "
+"olarak işaretlemiyor. NVDA hangi sekmenin içeriğinin gösterildiğini "
+"söyleyemez."
+
+msgid ""
+"{count} radio buttons ({names}) are not inside a named group. NVDA reads "
+"each option, but not the question they answer."
+msgstr ""
+"{count} seçenek düğmesi ({names}) adlandırılmış bir grubun içinde değil. "
+"NVDA seçenekleri okur, ama yanıtladıkları soruyu okumaz."
+
+msgid "Examples: {examples}."
+msgstr "Örnekler: {examples}."
+
+msgid ""
+"NVDA receives the page language as {declared}, but the content appears to be"
+" {lang}. The lang attribute is wrong or missing (when it is missing, "
+"browsers pass their own default language). NVDA switches to the wrong voice "
+"and pronunciation."
+msgstr ""
+"NVDA sayfa dilini {declared} olarak alıyor, ancak içerik {lang} görünüyor. "
+"lang özniteliği yanlış ya da eksik (eksik olduğunda tarayıcılar kendi "
+"varsayılan dillerini iletir). NVDA yanlış ses ve telaffuza geçer."
+
+msgid "Declare the correct language on the html element: <html lang=\"{code}\">"
+msgstr "html öğesinde doğru dili belirtin: <html lang=\"{code}\">"
+
+msgid "Image purpose is unclear (generic alternative text)"
+msgstr "Görselin amacı belli değil (genel geçer alternatif metin)"
+
+msgid ""
+"Describe what the image shows. For a logo, use the company name: "
+"alt=\"Company name\"."
+msgstr ""
+"Görselin neyi gösterdiğini yazın. Logo ise şirket adını kullanın: "
+"alt=\"Şirket Adı\"."
+
+msgid "Target: {url}"
+msgstr "Hedef: {url}"
+
+msgid ""
+"'{name}' is a link but does not go anywhere (target: {url}). It probably "
+"performs an action; screen reader users expect a new page and the Space key "
+"does not work."
+msgstr ""
+"'{name}' bir bağlantı ama bir yere gitmiyor (hedef: {url}). Muhtemelen bir "
+"işlem yapıyor; ekran okuyucu kullanıcıları yeni bir sayfa bekler ve Boşluk "
+"tuşu çalışmaz."
+
+msgid ""
+"Use a button for actions: <button type=\"button\">{name}</button>. Keep "
+"links for navigation."
+msgstr ""
+"İşlemler için buton kullanın: <button type=\"button\">{name}</button>. "
+"Bağlantıları gezinme için bırakın."
+
+msgid ""
+"The link text is '{name}'. Read alone in the links list, its purpose is not "
+"clear."
+msgstr ""
+"Bağlantı metni '{name}'. Bağlantılar listesinde tek başına okunduğunda amacı"
+" anlaşılmaz."
+
+msgid ""
+"{count} links with the text '{name}' go to {targets} different addresses. "
+"Users cannot tell them apart."
+msgstr ""
+"'{name}' metnine sahip {count} bağlantı {targets} farklı adrese gidiyor. "
+"Kullanıcı aralarındaki farkı anlayamaz."
+
+msgid "{role} has no accessible label. The user cannot know what to enter."
+msgstr ""
+"{role} için erişilebilir bir etiket yok. Kullanıcı alana ne girmesi "
+"gerektiğini bilemez."
+
+msgid ""
+"The field '{name}' has no label element and no aria-label; its name comes "
+"from its placeholder or title. The hint disappears as soon as the user "
+"types, and some assistive technologies do not read it."
+msgstr ""
+"'{name}' alanının bir label öğesi ve aria-label özniteliği yok; adı yer "
+"tutucudan (placeholder) ya da title özniteliğinden geliyor. Kullanıcı "
+"yazmaya başlayınca ipucu kaybolur ve bazı yardımcı teknolojiler onu okumaz."
+
+msgid ""
+"{count} fields are labelled '{name}'. Users cannot tell which one they are "
+"in."
+msgstr ""
+"{count} alan '{name}' olarak etiketlenmiş. Kullanıcı hangisinde olduğunu "
+"ayırt edemez."
+
+msgid "A level {level} heading has no text. NVDA reads an empty heading."
+msgstr "Seviye {level} başlığın metni yok. NVDA boş bir başlık okur."
+
+msgid ""
+"An H{prev} heading is followed directly by an H{cur} ('{name}'). The page "
+"structure becomes hard to follow."
+msgstr ""
+"H{prev} başlığından sonra doğrudan H{cur} geliyor ('{name}'). Sayfa yapısı "
+"anlaşılmaz hale gelir."
+
+msgid "After heading '{name}'"
+msgstr "'{name}' başlığından sonra"
+
+msgid ""
+"There are {count} '{role}' regions and {unnamed} of them have no label. "
+"Users cannot tell them apart in the landmarks list."
+msgstr ""
+"{count} adet '{role}' bölgesi var ve {unnamed} tanesinin etiketi yok. "
+"Kullanıcılar bölgeler listesinde bunları ayırt edemez."
+
+msgid ""
+"'{name}' has sub-items, but does not tell NVDA whether it is expanded or "
+"collapsed. Users cannot tell that it can be opened or closed."
+msgstr ""
+"'{name}' alt öğelere sahip, ama açık mı kapalı mı olduğunu NVDA'ya "
+"bildirmiyor. Kullanıcılar açılıp kapanabildiğini anlayamaz."
+
+msgid ""
+"The image name looks like a file name: '{name}'. It tells the user nothing."
+msgstr ""
+"Görselin adı bir dosya adına benziyor: '{name}'. Kullanıcıya bilgi vermez."
+
+msgid "Alternative text is very long"
+msgstr "Alternatif metin çok uzun"
+
+msgid ""
+"Shorten the alt text; give long descriptions as page text or via aria-"
+"describedby."
+msgstr ""
+"Alt metni kısaltın; uzun açıklamaları sayfada metin olarak veya aria-"
+"describedby ile verin."
+
+msgid ""
+"The button name is only '{name}'. NVDA reads it as is; the user cannot tell "
+"what it does."
+msgstr ""
+"Butonun adı yalnızca '{name}'. NVDA bunu olduğu gibi okur; kullanıcı ne "
+"yaptığını anlayamaz."
+
+msgid "Form field"
+msgstr "Form alanı"
+
+msgid ""
+"The name of this {role} is '{name}', which looks like a class name or file "
+"identifier rather than text for people. NVDA reads it as is."
+msgstr ""
+"Öğenin ({role}) adı '{name}'; insanlar için yazılmış bir metin değil, bir "
+"sınıf adı ya da dosya tanımlayıcısı gibi görünüyor. NVDA bunu olduğu gibi "
+"okur."
+
+msgid ""
+"The page is in {lang}, but the name of this {role} is in English: '{name}'. "
+"Its language is not marked, so NVDA reads it with the {lang} voice; users "
+"may not understand it and voice control users cannot target it."
+msgstr ""
+"Sayfanın dili {lang}, ancak öğenin ({role}) adı İngilizce: '{name}'. Dili "
+"işaretlenmediği için NVDA onu {lang} sesle okur; kullanıcı anlamayabilir ve "
+"sesli komut kullananlar ona ulaşamaz."
+
+msgid ""
+"The {role} shows '{visible}' on screen, but its accessible name is '{name}'."
+" Voice control users say what they see and cannot activate it; screen reader"
+" users hear something different from what sighted colleagues describe."
+msgstr ""
+"Ekranda '{visible}' yazan öğenin ({role}) erişilebilir adı '{name}'. Sesli "
+"komut kullananlar gördüklerini söyler ve onu etkinleştiremez; ekran okuyucu "
+"kullanıcıları, gören çalışma arkadaşlarının tarif ettiğinden farklı bir şey "
+"duyar."
+
+msgid ""
+"'{name}' ({role}) opens a menu, list or dialog, but does not report whether "
+"it is open or closed. Screen reader users do not hear 'collapsed' / "
+"'expanded' and cannot tell whether their action worked."
+msgstr ""
+"'{name}' ({role}) bir menü, liste veya pencere açıyor, ama açık mı kapalı mı"
+" olduğunu bildirmiyor. Ekran okuyucu kullanıcıları 'daraltılmış' / "
+"'genişletilmiş' duymaz ve işlemlerinin işe yarayıp yaramadığını anlayamaz."
+
+msgid "The image name is only '{name}'. What it shows or does is not clear."
+msgstr ""
+"Görselin adı yalnızca '{name}'. Ne gösterdiği veya ne işe yaradığı "
+"anlaşılmıyor."
+
+msgid "({n} on this page)"
+msgstr "(bu sayfada {n} tane)"
+
+msgid ""
+"The alternative text is {count} characters long. Long texts are tiring to "
+"listen to."
+msgstr "Alternatif metin {count} karakter. Uzun metinleri dinlemek yorucudur."
+
+msgid ""
+"Compared with the previous scan ({date}): {new} new, {kept} still present, "
+"{fixed} fixed."
+msgstr ""
+"Önceki taramaya göre ({date}): {new} yeni, {kept} devam ediyor, {fixed} "
+"düzeldi."
+
+msgid "Present in the previous scan, not found in this one."
+msgstr "Önceki taramada vardı, bu taramada bulunamadı."
+
+msgid "Issue"
+msgstr "Bulgu"
+
+msgid "Accessibility-Reports"
+msgstr "Erisilebilirlik-Raporlari"
+
+msgid "Reports"
+msgstr "Raporlar"
+
+msgid "&Project name (shown in reports):"
+msgstr "&Proje adı (raporlarda görünür):"
+
+msgid "Prepared b&y (shown in reports):"
+msgstr "&Hazırlayan (raporlarda görünür):"
+
+msgid "Include in reports and CSV from se&verity:"
+msgstr "Raporlara ve CSV'ye dahil edilecek en düşük &önem derecesi:"
+
+msgid "CSV &separator:"
+msgstr "CSV a&yırıcısı:"
+
+msgid "Scanning and navigation"
+msgstr "Tarama ve gezinme"
+
+msgid ""
+"Live monitoring: wai&t time in seconds for a reaction after Enter or Space:"
+msgstr ""
+"Canlı izleme: Enter veya Boşluk'tan sonra tepki için &bekleme süresi "
+"(saniye):"
+
+msgid "Rules"
+msgstr "Kurallar"
+
+msgid "Stored data"
+msgstr "Saklanan veriler"
+
+msgid "Clear the i&gnore list..."
+msgstr "Yoksayma listesini te&mizle..."
+
+msgid "Clear the scan &history..."
+msgstr "Tarama geçmişini temi&zle..."
+
+msgid "Choose the reports folder"
+msgstr "Rapor klasörünü seçin"
+
+msgid "The ignore list is empty."
+msgstr "Yoksayma listesi boş."
+
+msgid "The ignore list was cleared."
+msgstr "Yoksayma listesi temizlendi."
+
+msgid "The scan history is empty."
+msgstr "Tarama geçmişi boş."
+
+msgid "The scan history was cleared."
+msgstr "Tarama geçmişi temizlendi."
+
+msgid "Reports &folder (leave empty for Documents\\{folder}):"
+msgstr "Rapor &klasörü (varsayılan için boş bırakın: Belgeler\\{folder}):"
+
+msgid "&Browse..."
+msgstr "&Gözat..."
+
+msgid "Minor and above (all findings)"
+msgstr "Düşük ve üzeri (tüm bulgular)"
+
+msgid "Moderate and above"
+msgstr "Orta ve üzeri"
+
+msgid "Serious and above"
+msgstr "Ciddi ve üzeri"
+
+msgid "Critical only"
+msgstr "Yalnızca kritik"
+
+msgid "Comma (Jira, Google Sheets)"
+msgstr "Virgül (Jira, Google E-Tablolar)"
+
+msgid "Semicolon (Excel with Turkish and many European regional settings)"
+msgstr "Noktalı virgül (Türkçe ve birçok Avrupa bölge ayarıyla Excel)"
+
+msgid "&Open the HTML report after saving"
+msgstr "HTML raporu kaydettikten sonra &aç"
+
+msgid "Include the element &inventory in the HTML report"
+msgstr "HTML rapora öğe &envanterini ekle"
+
+msgid ""
+"Save the session report a&utomatically (Auto-saved subfolder) after each "
+"scan, when live monitoring is turned off and when NVDA exits"
+msgstr ""
+"Oturum raporunu &otomatik kaydet (Otomatik alt klasörü): her taramadan "
+"sonra, canlı izleme kapanınca ve NVDA kapanırken"
+
+msgid "Open the results &window after a scan"
+msgstr "Taramadan sonra sonuç pencere&sini aç"
+
+msgid "Announce the WCAG crit&erion when moving between findings"
+msgstr "Bulgular arasında gezinirken &WCAG kriterini de söyle"
+
+msgid ""
+"Report &clickable elements without a role (may produce false positives)"
+msgstr "Rolü olmayan &tıklanabilir öğeleri raporla (yanlış alarm verebilir)"
+
+msgid "Report English &labels on pages in other languages"
+msgstr "Başka dillerdeki sayfalarda İngilizce etiketleri &raporla"
+
+msgid "Group repeated findings (same rule and same class or na&me)"
+msgstr "Tekrar eden bulguları gr&upla (aynı kural ve aynı sınıf veya ad)"
+
+msgid "{count} ignored findings will be shown again in all sites. Continue?"
+msgstr ""
+"{count} yoksayılmış bulgu tüm sitelerde yeniden gösterilecek. Devam edilsin "
+"mi?"
+
+msgid ""
+"The stored scans of {count} addresses will be deleted. The next scans will "
+"not be compared with earlier ones. Continue?"
+msgstr ""
+"{count} adresin saklanan taramaları silinecek. Sonraki taramalar öncekilerle"
+" karşılaştırılmayacak. Devam edilsin mi?"
+
+msgid "Automatic (Windows regional settings: {sep})"
+msgstr "Otomatik (Windows bölge ayarları: {sep})"
