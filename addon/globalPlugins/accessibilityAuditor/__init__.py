@@ -33,7 +33,7 @@ from scriptHandler import script
 from . import collector, report, rules, settings
 from .live import LiveMonitor, _outerDoc
 from .dialogs import ManualFindingDialog, ResultsDialog
-from .session import HistoryStore, IgnoreStore, Session, compareWithPrevious
+from .session import HistoryStore, IgnoreStore, Session, compareWithPrevious, pageKey
 
 addonHandler.initTranslation()
 
@@ -216,10 +216,18 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			ui.message(_("An error occurred while scanning. See the NVDA log for details."))
 			return
 		pr = self.session.addScan(page, findings, ti)
-		self.ignore.apply(pr)
 		try:
-			compareWithPrevious(pr, self.history.get(page.url))
-			self.history.put(page.url, pr.autoFindings, score=pr.score)
+			if self.ignore.apply(pr):
+				self.ignore.save()
+		except Exception:
+			log.error("Accessibility Auditor: could not apply or save the ignore list", exc_info=True)
+		try:
+			if page.failed:
+				# Missing findings would look fixed now, and new in the next complete scan: keep the stored scan as it is.
+				compareWithPrevious(pr, None)
+			else:
+				compareWithPrevious(pr, self.history.get(page.url))
+				self.history.put(page.url, pr.autoFindings, score=pr.score)
 		except Exception:
 			log.error("Accessibility Auditor: could not process scan history", exc_info=True)
 		self.navIndex.pop(pr, None)
@@ -227,7 +235,9 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			self.autoSave(announce=False)
 		except Exception:
 			log.error("Accessibility Auditor: automatic save after scan failed", exc_info=True)
-		msg = rules.scoreText(pr.score, pr.previousScore) + " " + rules.summaryText(pr.active)
+		msg = rules.resultText(page, pr.active)
+		if not page.failed:
+			msg = rules.scoreText(pr.score, pr.previousScore) + " " + msg
 		if not page.fullSupport:
 			# Translators: short spoken note after a scan with reduced coverage.
 			msg += " " + _("Limited check: this document is not accessed through IAccessible2. See the summary for details.")
@@ -257,13 +267,18 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			ui.message(_("No page has been audited in this session yet; a new session starts automatically when NVDA starts. Press NVDA+Shift+A to audit the current page."))
 			return
 		ti = _browseDoc(api.getFocusObject())
-		pr = self.session._find(ti=ti) if ti else None
+		pr = self.session._find(ti=ti, url=collector.pageIdentity(ti)[1]) if ti else None
 		self.showResults(selectPage=pr)
 
 	# ------------------------------------------------------------ navigation
 
 	def _jump(self, pr, ref, fromDialog, announce=None):
-		if not _isAlive(pr.ti):
+		alive = _isAlive(pr.ti)
+		if alive and pr.page.url:
+			# Single-page applications show another page in the same document; the stored positions no longer apply.
+			url = collector.pageIdentity(pr.ti)[1]
+			alive = not url or pageKey(url) == pageKey(pr.page.url)
+		if not alive:
 			ui.message(_("This page was closed or reloaded. Audit it again to go to elements."))
 			return False
 
@@ -477,7 +492,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		if x.isManual or x.isLive:
 			return
 		try:
-			self.ignore.setIgnored(pr.host, x.key, value)
+			self.ignore.setIgnored(pr.host, x, value)
 		except Exception:
 			log.error("Accessibility Auditor: could not save the ignore list", exc_info=True)
 

@@ -116,6 +116,7 @@ class ResultsDialog(wx.Dialog):
 		)
 		self.plugin = plugin
 		self.view = []
+		self.emptyText = ""
 		self.FILTERS = filters()
 		main = wx.BoxSizer(wx.VERTICAL)
 
@@ -282,8 +283,12 @@ class ResultsDialog(wx.Dialog):
 			# Translators: summary of an inventory view.
 			self.summary.SetValue(_("{count} elements, {issues} of them with issues.").format(count=len(self.view), issues=withIssues))
 
-		# Translators: shown when the list is empty.
-		self.list.Set(lines or [_("Nothing to show in this view.")])
+		if pr is not None and kind is None:
+			self.emptyText = pr.emptyText(self.filterKey)
+		else:
+			# Translators: shown when the list is empty.
+			self.emptyText = _("Nothing to show in this view.")
+		self.list.Set(lines or [self.emptyText])
 		if self.view:
 			if prevItem in self.view:
 				self.list.SetSelection(self.view.index(prevItem))
@@ -295,7 +300,9 @@ class ResultsDialog(wx.Dialog):
 		self.Layout()
 
 	def _summary(self, pr, pages):
-		text = rules.scoreText(pr.score, pr.previousScore) + " " + rules.summaryText(pr.active)
+		text = rules.resultText(pr.page, pr.active, scanned=pr.scannedAt is not None)
+		if not pr.page.failed:
+			text = rules.scoreText(pr.score, pr.previousScore) + " " + text
 		if rules.limitationText(pr.page):
 			text += " " + rules.limitationText(pr.page)
 		if rules.unreadableText(pr.page):
@@ -346,7 +353,7 @@ class ResultsDialog(wx.Dialog):
 	def onSelect(self, evt):
 		item = self.current()
 		if item is None:
-			self.detail.SetValue("")
+			self.detail.SetValue(self.emptyText)
 		elif self.inventoryKind is None:
 			self.detail.SetValue(findingDetail(item))
 		else:

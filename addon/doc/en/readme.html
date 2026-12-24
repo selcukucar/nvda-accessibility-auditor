@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Accessibility Auditor</title></head>
 <body>
-<h1>Accessibility Auditor 1.0</h1>
+<h1>Accessibility Auditor 1.0.1</h1>
 <p>Author: Selçuk Uçar &lt;info@selcukucar.com&gt;</p>
 <p>Audits web pages using the accessibility information NVDA actually receives from the browser. Issues are listed with WCAG success criterion, severity, location, code locator and a suggested fix. The add-on also builds an inventory of all elements on the page, compares results with previous scans, and exports HTML reports, CSV files and text ready to paste into your issue tracker. Everything is processed locally by rules; no artificial intelligence service is used and nothing is sent anywhere, so the same page always gives the same result.</p>
 
@@ -22,7 +22,7 @@
 
 <h2>Suggested workflow</h2>
 <ol>
-<li>Press NVDA+Shift+A on a page. NVDA reads a summary and the results dialog opens.</li>
+<li>Press NVDA+Shift+A on a page. NVDA reads a summary and the results dialog opens. If no issues were found, the summary says what was checked, for example "Checked: Headings 12, Links 88". If part of the page could not be read, a warning is given instead of a score; scan again in that case.</li>
 <li>Close the dialog and move between findings on the page with NVDA+Shift+Page Down. NVDA announces the number, severity and title of each finding, then reads the element.</li>
 <li>On a finding you want to log, press NVDA+Ctrl+Shift+C and paste the text into Jira or Azure DevOps.</li>
 <li>When you find a problem the automatic check missed, press NVDA+Shift+N on that element to add a finding manually.</li>
@@ -78,7 +78,7 @@
 <p>The "Manual checklist" button in the results dialog presents 31 WCAG 2.2 A/AA criteria that cannot be checked automatically (contrast, focus visibility, captions, time limits, error prevention…), each with "How to test" guidance. Mark each item Not tested / Pass / Fail / Not applicable and add a note. Failed items automatically become findings and go into CSV and ticket text; all results appear per page in the HTML report. The "To be checked manually" section at the end lists only items never tested.</p>
 
 <h2>Accessibility score</h2>
-<p>Each scan computes a 0-100 score for the page and announces it with the previous score. Each issue lowers the score by its severity weight (critical 8, serious 4, moderate 1.5, minor 0.5), and repeated occurrences lower it a little more. The score helps to follow progress; it is not a measure of WCAG conformance.</p>
+<p>Each scan computes a 0-100 score for the page and announces it with the previous score. Each issue lowers the score by its severity weight (critical 8, serious 4, moderate 1.5, minor 0.5), and repeated occurrences lower it a little more. Fixing an element never lowers the score. The score helps to follow progress; it is not a measure of WCAG conformance.</p>
 
 <h2>Live monitoring</h2>
 <p>Turn it on with NVDA+Shift+M and use the page as usual. The add-on observes Enter, Space, Escape, Tab and the arrow keys without blocking them and, after a configurable delay for Enter and Space (3 seconds by default), compares the page with its state before the key press:</p>
@@ -128,7 +128,7 @@
 </table>
 
 <h2>Comparison with previous scans</h2>
-<p>The last scan of each address is stored on your computer. When you audit the same page again (even on another day), findings are marked as New or Also present, and findings no longer found are listed as Fixed.</p>
+<p>The last scan of each address is stored on your computer. When you audit the same page again (even on another day), findings are marked as New or Also present, and findings no longer found are listed as Fixed. If an issue was fixed on only some of its elements, it is listed as "Fixed on 2 of 3 elements" and the rest stay in the findings. Elements are recognised even if their class name or the heading above them has changed.</p>
 
 <h2>Settings</h2>
 <p>NVDA menu, Preferences, Settings, "Accessibility Auditor":</p>

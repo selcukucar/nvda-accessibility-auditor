@@ -80,8 +80,12 @@ def _iterItems(ti, nodeType, page):
 			if count >= MAX_PER_TYPE:
 				page.truncated.append(nodeType)
 				return
+	except NotImplementedError:
+		return  # this kind of document does not support the element type
 	except Exception:
-		log.debugWarning("Accessibility Auditor: error while scanning %s" % nodeType, exc_info=True)
+		# Not only in debug logs: without this the page would look better than it is.
+		log.warning("Accessibility Auditor: error while scanning %s" % nodeType, exc_info=True)
+		page.failed.append("heading" if nodeType.startswith("heading") else nodeType)
 
 
 def objInfo(obj):
@@ -685,7 +689,8 @@ def collect(ti):
 	try:
 		walkDocument(ti, page)
 	except Exception:
-		log.debugWarning("Accessibility Auditor: could not walk document text", exc_info=True)
+		log.warning("Accessibility Auditor: could not walk document text", exc_info=True)
+		page.failed.append("text")
 	rootInfo = {}
 	try:
 		page.rootLanguage, rootInfo = _rootLanguage(ti)
@@ -764,6 +769,8 @@ def collect(ti):
 		tables.append(el)
 	els["table"] = tables
 
+	if not page.textSample.strip() and not any(els.values()):
+		page.failed.append("page")  # nothing at all was read: not the same as a page without issues
 	return page
 
 

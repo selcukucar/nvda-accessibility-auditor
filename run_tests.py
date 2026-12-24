@@ -10,14 +10,14 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 SUITES = [
 	["test_v4.py", "tr"], ["test_v4.py", "en"], ["test_walk.py"], ["test_widgets.py", "tr"],
-	["test_live.py"], ["test_live2.py"],
+	["test_live.py"], ["test_live2.py"], ["test_compare.py"],
 ]
 
 
 def main():
 	failed = []
 	for suite in SUITES:
-		cmd = [sys.executable, "-I", os.path.join(HERE, "tests", suite[0])] + suite[1:]
+		cmd = [sys.executable, "-I", "-X", "utf8", os.path.join(HERE, "tests", suite[0])] + suite[1:]
 		res = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
 		last = (res.stdout.strip().splitlines() or [""])[-1]
 		ok = res.returncode == 0

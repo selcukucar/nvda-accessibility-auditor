@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: accessibilityAuditor 1.0.0\n"
+"Project-Id-Version: accessibilityAuditor 1.0.1\n"
 "Last-Translator: Selçuk Uçar <info@selcukucar.com>\n"
 "Language: tr\n"
 "MIME-Version: 1.0\n"
@@ -538,6 +538,9 @@ msgstr "Ö&zet:"
 msgid "&Details:"
 msgstr "&Ayrıntı:"
 
+msgid "Nothing to show in this view."
+msgstr "Bu görünümde gösterilecek bir şey yok."
+
 msgid ""
 "All pages and manually added findings in this session will be removed. Save "
 "the report first if you need it. Continue?"
@@ -691,9 +694,6 @@ msgstr "&Filtre:"
 
 msgid "Findings ({count})"
 msgstr "Bulgular ({count})"
-
-msgid "Nothing to show in this view."
-msgstr "Bu görünümde gösterilecek bir şey yok."
 
 msgid "Und&o ignore"
 msgstr "Y&oksaymayı geri al"
@@ -1381,6 +1381,13 @@ msgid "English"
 msgstr "İngilizce"
 
 msgid ""
+"Part of the page could not be read, so the result is incomplete and issues "
+"may be missing. Scan again; if this happens repeatedly, see the NVDA log."
+msgstr ""
+"Sayfanın bir bölümü okunamadı; sonuç eksik, bazı sorunlar görünmeyebilir. "
+"Yeniden tarayın; bu durum tekrarlanırsa NVDA günlüğüne bakın."
+
+msgid ""
 "Connect the visible label with aria-labelledby, or add aria-label: <div "
 "role=\"slider\" aria-label=\"Price\" aria-valuenow=\"40\">."
 msgstr ""
@@ -1410,6 +1417,15 @@ msgstr "kullanılabilirlik"
 
 msgid "(no text)"
 msgstr "(metin yok)"
+
+msgid ""
+"The page could not be read: no text or elements reached the add-on. This "
+"does not mean that the page has no issues. Wait until the page has loaded, "
+"or reload it, and scan again."
+msgstr ""
+"Sayfa okunamadı: eklentiye hiçbir metin veya öğe ulaşmadı. Bu, sayfada sorun"
+" olmadığı anlamına gelmez. Sayfanın yüklenmesini bekleyin veya sayfayı "
+"yenileyip yeniden tarayın."
 
 msgid ""
 "Name the dialog after its heading: <div role=\"dialog\" aria-modal=\"true\" "
@@ -1503,6 +1519,9 @@ msgstr ""
 
 msgid "Score {score} of 100 (previous scan {previous})."
 msgstr "Puan 100 üzerinden {score} (önceki tarama {previous})."
+
+msgid "Checked: {parts}."
+msgstr "Denetlenen: {parts}."
 
 msgid ""
 "{count} elements changed or disappeared while the page was being read (for "
@@ -2264,17 +2283,30 @@ msgid ""
 msgstr "Alternatif metin {count} karakter. Uzun metinleri dinlemek yorucudur."
 
 msgid ""
+"No findings match the selected filter. Choose the first filter to see all "
+"findings."
+msgstr ""
+"Seçili filtreye uyan bulgu yok. Tüm bulguları görmek için ilk filtreyi "
+"seçin."
+
+msgid "Issue"
+msgstr "Bulgu"
+
+msgid ""
 "Compared with the previous scan ({date}): {new} new, {kept} still present, "
 "{fixed} fixed."
 msgstr ""
 "Önceki taramaya göre ({date}): {new} yeni, {kept} devam ediyor, {fixed} "
 "düzeldi."
 
+msgid "Fixed on {fixed} of {total} elements"
+msgstr "{total} öğenin {fixed} tanesinde düzeldi"
+
 msgid "Present in the previous scan, not found in this one."
 msgstr "Önceki taramada vardı, bu taramada bulunamadı."
 
-msgid "Issue"
-msgstr "Bulgu"
+msgid "{count} of these elements were not affected in the previous scan."
+msgstr "Bu öğelerin {count} tanesi önceki taramada etkilenmiyordu."
 
 msgid "Accessibility-Reports"
 msgstr "Erisilebilirlik-Raporlari"

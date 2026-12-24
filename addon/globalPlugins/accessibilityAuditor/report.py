@@ -148,8 +148,9 @@ def buildReport(pages, nvdaVersion="", addonVersion="", includeInventory=True, m
 		for s in SEVERITY_ORDER:
 			w("<td>%d</td>" % c[s])
 		w("<td>%d</td>" % len(pa))
-		scoreCell = "%d" % p.score if p.scannedAt else "-"
-		if p.scannedAt and p.previousScore is not None:
+		scored = p.scannedAt and not p.page.failed  # the score of an incomplete scan would be too good
+		scoreCell = "%d" % p.score if scored else "-"
+		if scored and p.previousScore is not None:
 			scoreCell += " (%s %d)" % (_("previous"), p.previousScore)
 		w("<td>%s</td></tr>" % escape(scoreCell))
 	w("</tbody></table>")
@@ -185,6 +186,8 @@ def buildReport(pages, nvdaVersion="", addonVersion="", includeInventory=True, m
 				_("The page is very large; only part of these element types was scanned: {types}.").format(types=", ".join(p.page.truncated)))))
 		if limitationText(p.page):
 			w("<p><strong>%s</strong> %s</p>" % (escape(_("Note:")), escape(limitationText(p.page))))
+		if rules.incompleteText(p.page):
+			w("<p><strong>%s</strong> %s</p>" % (escape(_("Note:")), escape(rules.incompleteText(p.page))))
 		if rules.unreadableText(p.page):
 			w("<p><strong>%s</strong> %s</p>" % (escape(_("Note:")), escape(rules.unreadableText(p.page))))
 		if p.comparisonText():
@@ -192,6 +195,8 @@ def buildReport(pages, nvdaVersion="", addonVersion="", includeInventory=True, m
 		active = _included(p.active, minSeverity)
 		if not active:
 			w("<p>%s</p>" % escape(_("No findings to report on this page.")))
+			if p.scannedAt and rules.checkedText(p.page):
+				w("<p>%s</p>" % escape(rules.checkedText(p.page)))
 		for s in SEVERITY_ORDER:
 			group = [x for x in active if x.severity == s]
 			if not group:

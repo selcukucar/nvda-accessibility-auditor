@@ -153,6 +153,7 @@ class PageData:
 	title: str = ""
 	elements: Dict[str, List[Element]] = field(default_factory=dict)
 	truncated: List[str] = field(default_factory=list)
+	failed: List[str] = field(default_factory=list)  # parts that could not be read because of an error
 	unreadable: int = 0  # elements that disappeared during the scan and were left out
 	textSample: str = ""
 	checkOffsets: List[int] = field(default_factory=list)
@@ -181,6 +182,7 @@ class Finding:
 	status: str = ""  # "" | yeni | devam | duzeldi
 	instances: List[Element] = field(default_factory=list)  # all affected elements of a grouped finding
 	groupKey: str = ""
+	instanceContexts: List[str] = field(default_factory=list)  # location of each element in instances
 
 	@property
 	def count(self):
@@ -200,7 +202,7 @@ class Finding:
 
 	@property
 	def key(self):
-		"""Stable key for the ignore list and scan history."""
+		"""Exact key of the finding. Matching between scans uses the more tolerant fingerprints() below."""
 		if self.groupKey:
 			return "group|%s|%s" % (self.ruleId, self.groupKey)
 		name = (self.element.name or "").strip()[:80] if self.element else ""
@@ -302,15 +304,20 @@ class ContextFinder:
 
 # ---------------------------------------------------------------- language
 
+# Only words that are typical of the language: short words shared with other languages ("de", "en", "da", "ne", "in", "an",
+# "as"...) made Spanish, French or German pages look Turkish.
 TR_STOPWORDS = {
-	"ve", "bir", "bu", "için", "ile", "da", "de", "veya", "daha", "olarak", "gibi", "en", "çok", "her",
-	"ya", "ki", "mi", "ne", "sonra", "şu", "kadar", "tüm", "hakkında", "sizin", "bizim", "olan",
+	"ve", "bir", "bu", "için", "ile", "veya", "daha", "olarak", "gibi", "çok", "her", "sonra", "şu", "kadar", "tüm",
+	"hakkında", "sizin", "bizim", "olan", "değil", "ancak", "nasıl", "tarafından", "göre", "üzere",
 }
 EN_STOPWORDS = {
-	"the", "and", "to", "of", "for", "your", "with", "is", "are", "you", "this", "that", "in", "on",
-	"by", "or", "be", "our", "we", "it", "from", "as", "at", "all", "an", "will", "can",
+	"the", "and", "of", "for", "your", "with", "are", "you", "this", "that", "by", "our", "from", "will", "can",
+	"have", "not", "which", "these", "their", "about",
 }
 TR_CHARS = set("çğıöşüÇĞİÖŞÜ")
+# Letters that tell Turkish apart from German, French, Spanish, Portuguese etc. (ç, ö and ü do not).
+TR_ONLY_CHARS = set("ğışĞİŞ")
+MIN_LANGUAGE_WORDS = 3  # different typical words needed before a language is reported
 LANGUAGE_NAMES = {
 	# Translators: language name.
 	"tr": _("Turkish"),
@@ -339,15 +346,20 @@ def lang2(code):
 
 
 def detectLanguage(text):
-	"""Simple detection: 'tr', 'en' or '' when unsure."""
-	words = re.findall(r"[^\W\d_]+", trLower(text or ""))
-	if len(words) < 30:
+	"""Simple detection: 'tr', 'en' or '' when unsure or when the text is in another language."""
+	raw = re.findall(r"[^\W\d_]+", text or "")
+	if len(raw) < 30:
 		return ""
-	tr = sum(1 for w in words if w in TR_STOPWORDS) + sum(1 for w in words if TR_CHARS & set(w)) * 0.5
-	en = sum(1 for w in words if w in EN_STOPWORDS)
-	if tr >= 8 and tr > en * 2:
+	if sum(1 for w in raw if "ə" in w.lower()) > len(raw) * 0.05:
+		return ""  # Azerbaijani shares many words and letters with Turkish
+	# Turkish and English lower-case "I" differently ("İLE" / "THIS").
+	trHits = [w for w in map(trLower, raw) if w in TR_STOPWORDS]
+	enHits = [w for w in (w.lower() for w in raw) if w in EN_STOPWORDS]
+	tr = len(trHits) + sum(1 for w in raw if TR_ONLY_CHARS & set(w)) * 0.5
+	en = len(enHits)
+	if tr >= 8 and tr > en * 2 and len(set(trHits)) >= MIN_LANGUAGE_WORDS and tr >= len(raw) * 0.04:
 		return "tr"
-	if en >= 8 and en > tr * 2:
+	if en >= 8 and en > tr * 2 and len(set(enHits)) >= MIN_LANGUAGE_WORDS and en >= len(raw) * 0.04:
 		return "en"
 	return ""
 
@@ -977,15 +989,38 @@ def checkLabelInName(page, ctx):
 SCORE_WEIGHTS = {CRITICAL: 8.0, SERIOUS: 4.0, MODERATE: 1.5, MINOR: 0.5}
 
 
+SCORE_VERSION = 2  # raised when the calculation changes, so that scores of different versions are not compared
+
+
+def _scoreBucket(x, el):
+	"""Repeated elements that count as one issue. Unlike the grouping of the findings list, this does not depend on how
+	many there are: otherwise fixing one of three elements would split the group and lower the score."""
+	if el is None or x.ruleId in NO_GROUP_RULES:
+		return None
+	key = _groupKey(replace(x, element=el, instances=[], groupKey=""))
+	if key is None or key.startswith("sec:"):
+		key = "any:%s:%s" % (((el.attrs or {}).get("tag") or "").lower(), el.roleLabel)
+	return (x.ruleId, x.severity, key)
+
+
 def accessibilityScore(findings):
 	"""0-100 indicator based on automatic findings: each issue costs its severity weight, and every further affected
-	element adds 10% of it, up to double the weight. Not a measure of WCAG conformance."""
+	element adds 10% of it, up to double the weight. Fixing an element never lowers the score.
+	Not a measure of WCAG conformance."""
 	penalty = 0.0
+	buckets = {}
 	for x in findings:
 		if x.ignored or x.source != "otomatik":
 			continue
-		w = SCORE_WEIGHTS.get(x.severity, 1.0)
-		penalty += w + min(w, w * 0.1 * (x.count - 1))
+		for el in (x.instances or [x.element]):
+			key = _scoreBucket(x, el)
+			if key is None:
+				penalty += SCORE_WEIGHTS.get(x.severity, 1.0)
+			else:
+				buckets[key] = buckets.get(key, 0) + 1
+	for (_rule, severity, _key), count in buckets.items():
+		w = SCORE_WEIGHTS.get(severity, 1.0)
+		penalty += w + min(w, w * 0.1 * (count - 1))
 	return max(0, int(round(100 - penalty)))
 
 
@@ -1070,6 +1105,50 @@ def _dropUnreadable(page):
 		kept = [el for el in els if not (el.attrs or {}).get("_unreadable")]
 		page.unreadable += len(els) - len(kept)
 		page.elements[kind] = kept
+
+
+# Findings of the "there is no ..." kind, which mean nothing when that part of the page could not be read.
+ABSENCE_RULES = {
+	"heading": {"no-headings", "no-h1", "heading-skip"},
+	"landmark": {"no-landmarks", "no-main"},
+	"button": {"carousel-no-pause"},
+	"link": {"carousel-no-pause"},
+}
+ABSENCE_RULES["page"] = set().union(*ABSENCE_RULES.values())
+
+
+def incompleteText(page):
+	"""Warning for a scan that could not read the whole page, or ''."""
+	if not page.failed:
+		return ""
+	if "page" in page.failed:
+		# Translators: warning when a scan read nothing at all.
+		return _("The page could not be read: no text or elements reached the add-on. This does not mean that the page has "
+		         "no issues. Wait until the page has loaded, or reload it, and scan again.")
+	# Translators: warning when an error interrupted the scan.
+	return _("Part of the page could not be read, so the result is incomplete and issues may be missing. Scan again; if this "
+	         "happens repeatedly, see the NVDA log.")
+
+
+def checkedText(page):
+	"""What was examined, e.g. "Checked: Headings 12, Links 88." Tells a clean page from one that was not read."""
+	labels = [(k, label) for k, label in INVENTORY_KINDS if k not in ("widget", "clickable")]
+	parts = ["%s %d" % (label, len(page.get(k))) for k, label in labels if page.get(k)]
+	if not parts:
+		return ""
+	# Translators: list of what a scan examined, e.g. "Checked: Headings 12, Links 88, Buttons 19."
+	return _("Checked: {parts}.").format(parts=", ".join(parts))
+
+
+def resultText(page, findings, scanned=True):
+	"""Result of a scan in words: a warning first if it is incomplete, and what was checked if nothing was found."""
+	incomplete = incompleteText(page)
+	parts = [incomplete] if incomplete else []
+	if findings or not incomplete:
+		parts.append(summaryText(findings))
+	if scanned and not findings and checkedText(page):
+		parts.append(checkedText(page))
+	return " ".join(parts)
 
 
 def unreadableText(page):
@@ -1290,6 +1369,8 @@ def runAll(page, options=None):
 	if opts.get("checkLabelLanguage") and not any(x.ruleId == "page-lang-wrong" for x in findings):
 		# With a wrong or missing page language every label would be "in another language"; the page finding covers it.
 		findings += checkLabelLanguage(page, ctx)
+	absent = set().union(*(ABSENCE_RULES.get(k, ()) for k in page.failed))
+	findings = [x for x in findings if x.ruleId not in absent]
 	if opts.get("fragment"):
 		# A dialog scanned on its own: rules about the whole page (title, language, headings, landmarks) do not apply.
 		findings = [x for x in findings if x.ruleId not in PAGE_RULES]
@@ -1390,8 +1471,105 @@ def groupFindings(findings, minSize=GROUP_MIN):
 		detail = _("This issue occurs on {count} elements of the page.").format(count=len(members))
 		if examples:
 			detail += " " + _("Examples: {examples}.").format(examples=", ".join("'%s'" % e for e in examples))
-		out.append(replace(first, detail=detail + " " + first.detail, instances=[m.element for m in members], groupKey=item[1]))
+		out.append(replace(first, detail=detail + " " + first.detail, instances=[m.element for m in members],
+			instanceContexts=[m.context for m in members], groupKey=item[1]))
 	return sortFindings(out)
+
+
+# ---------------------------------------------------------------- recognising the same issue in another scan
+
+# Rules with at most one finding per page: the element they point to (e.g. the first heading) does not identify them.
+SINGLE_RULES = {"page-title", "page-lang-missing", "page-lang-wrong", "no-headings", "no-h1", "no-landmarks", "no-main",
+                "carousel-no-pause"}
+HASH_CLASS_RE = re.compile(r"^(.+?)(?:__|--|_|-)([A-Za-z0-9]+)$")
+
+
+def stableClass(name):
+	"""Class name without the part that build tools generate: 'btn_a1b2c' and 'btn_x9y8z' -> 'btn'; '' if nothing is left."""
+	m = HASH_CLASS_RE.match(name)
+	if not m:
+		return name
+	base, tail = m.groups()
+	digits = sum(c.isdigit() for c in tail)
+	mixed = digits and digits < len(tail)
+	innerUpper = any(c.isupper() for c in tail[1:]) and any(c.islower() for c in tail)
+	generated = (len(tail) >= 4 and mixed and not re.match(r"^\d+[a-z]{1,3}$", tail)) or (len(tail) >= 6 and digits == len(tail))
+	if base in ("css", "sc", "jsx"):  # CSS-in-JS libraries
+		return "" if generated or innerUpper else name
+	if generated or (len(tail) == 5 and innerUpper and "__" in name):  # CSS modules: 'Button_root__aBcDe'
+		return base.rstrip("_-")
+	return name
+
+
+def fingerprint(ruleId, el, context=""):
+	"""What is known about an affected element, as plain data that can be stored and matched later."""
+	attrs = (el.attrs or {}) if el is not None else {}
+	classes = [c for c in (attrs.get("class") or "").split() if not STATE_CLASS_RE.search(c)]
+	return {
+		"rule": ruleId,
+		"tag": (attrs.get("tag") or "").lower(),
+		"id": attrs.get("id") or "",
+		"cls": " ".join(sorted(classes)),
+		"stable": " ".join(sorted({c for c in map(stableClass, classes) if c})),
+		"name": ((el.name or "").strip()[:80]) if el is not None else "",
+		"ctx": context or "",
+	}
+
+
+def fingerprints(x):
+	"""One fingerprint per affected element of a finding."""
+	if x.ruleId in SINGLE_RULES:
+		return [fingerprint(x.ruleId, None)]
+	if not x.instances:
+		return [fingerprint(x.ruleId, x.element, x.context)]
+	contexts = x.instanceContexts or [x.context] * len(x.instances)
+	return [fingerprint(x.ruleId, el, c) for el, c in zip(x.instances, contexts)]
+
+
+def _field(*names, needs=()):
+	"""Key function for matching; None when a field that makes the match meaningful is empty."""
+	def key(fp):
+		if any(not fp.get(n) for n in needs):
+			return None
+		return tuple(fp.get(n, "") for n in ("rule", "tag") + names)
+	return key
+
+
+# From exact to tolerant. Each pass only sees the elements that earlier passes left over.
+MATCH_PASSES = (
+	_field("id", "cls", "name", "ctx"),
+	_field("id", "name", needs=("id",)),
+	_field("name", "stable", "ctx", needs=("name",)),
+	_field("name", "stable", needs=("name",)),
+	_field("name", needs=("name",)),
+	_field("name", "stable", "ctx"),
+	_field("name", "stable", needs=("stable",)),
+	_field("name", "ctx", needs=("ctx",)),
+)
+
+
+def matchFingerprints(old, new):
+	"""Pairs elements of two scans one to one. Returns the matched indexes of both lists as two sets."""
+	oldLeft, newLeft = list(range(len(old))), list(range(len(new)))
+	for key in MATCH_PASSES:
+		if not oldLeft or not newLeft:
+			break
+		index = {}
+		for i in oldLeft:
+			k = key(old[i])
+			if k is not None:
+				index.setdefault(k, []).append(i)
+		used, rest = set(), []
+		for j in newLeft:
+			k = key(new[j])
+			candidates = index.get(k) if k is not None else None
+			if candidates:
+				used.add(candidates.pop(0))
+			else:
+				rest.append(j)
+		oldLeft = [i for i in oldLeft if i not in used]
+		newLeft = rest
+	return set(range(len(old))) - set(oldLeft), set(range(len(new))) - set(newLeft)
 
 
 def sortFindings(findings):

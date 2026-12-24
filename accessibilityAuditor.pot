@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: accessibilityAuditor 1.0.0\n"
+"Project-Id-Version: accessibilityAuditor 1.0.1\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 
 msgid "Accessibility Auditor"
@@ -451,6 +451,9 @@ msgstr ""
 msgid "&Details:"
 msgstr ""
 
+msgid "Nothing to show in this view."
+msgstr ""
+
 msgid ""
 "All pages and manually added findings in this session will be removed. Save "
 "the report first if you need it. Continue?"
@@ -599,9 +602,6 @@ msgid "&Filter:"
 msgstr ""
 
 msgid "Findings ({count})"
-msgstr ""
-
-msgid "Nothing to show in this view."
 msgstr ""
 
 msgid "Und&o ignore"
@@ -1199,6 +1199,11 @@ msgid "English"
 msgstr ""
 
 msgid ""
+"Part of the page could not be read, so the result is incomplete and issues "
+"may be missing. Scan again; if this happens repeatedly, see the NVDA log."
+msgstr ""
+
+msgid ""
 "Connect the visible label with aria-labelledby, or add aria-label: <div "
 "role=\"slider\" aria-label=\"Price\" aria-valuenow=\"40\">."
 msgstr ""
@@ -1219,6 +1224,12 @@ msgid "usability"
 msgstr ""
 
 msgid "(no text)"
+msgstr ""
+
+msgid ""
+"The page could not be read: no text or elements reached the add-on. This "
+"does not mean that the page has no issues. Wait until the page has loaded, "
+"or reload it, and scan again."
 msgstr ""
 
 msgid ""
@@ -1294,6 +1305,9 @@ msgid ""
 msgstr ""
 
 msgid "Score {score} of 100 (previous scan {previous})."
+msgstr ""
+
+msgid "Checked: {parts}."
 msgstr ""
 
 msgid ""
@@ -1879,14 +1893,25 @@ msgid ""
 msgstr ""
 
 msgid ""
+"No findings match the selected filter. Choose the first filter to see all "
+"findings."
+msgstr ""
+
+msgid "Issue"
+msgstr ""
+
+msgid ""
 "Compared with the previous scan ({date}): {new} new, {kept} still present, "
 "{fixed} fixed."
+msgstr ""
+
+msgid "Fixed on {fixed} of {total} elements"
 msgstr ""
 
 msgid "Present in the previous scan, not found in this one."
 msgstr ""
 
-msgid "Issue"
+msgid "{count} of these elements were not affected in the previous scan."
 msgstr ""
 
 msgid "Accessibility-Reports"

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><title>Erişilebilirlik Denetçisi</title></head>
 <body>
-<h1>Erişilebilirlik Denetçisi 1.0</h1>
+<h1>Erişilebilirlik Denetçisi 1.0.1</h1>
 <p>Yazar: Selçuk Uçar &lt;info@selcukucar.com&gt;</p>
 <p>Web sayfalarını, NVDA'nın tarayıcıdan gerçekte aldığı erişilebilirlik bilgisine göre denetler. Sorunları WCAG başarı kriteri, önem derecesi, konum, koddaki yer ve çözüm önerisiyle listeler. Sayfadaki tüm öğelerin envanterini çıkarır, önceki taramalarla karşılaştırır, HTML rapor, CSV ve kayıt sistemine yapıştırılmaya hazır metin üretir. Tüm veriler bilgisayarınızda kurallarla işlenir; hiçbir yapay zekâ hizmeti kullanılmaz ve hiçbir şey dışarı gönderilmez. Bu yüzden aynı sayfa her taramada aynı sonucu verir.</p>
 
@@ -22,7 +22,7 @@
 
 <h2>Önerilen iş akışı</h2>
 <ol>
-<li>Sayfada NVDA+Shift+A ile tarayın. NVDA özeti okur ve sonuç penceresi açılır.</li>
+<li>Sayfada NVDA+Shift+A ile tarayın. NVDA özeti okur ve sonuç penceresi açılır. Sorun bulunmadıysa özet neyin denetlendiğini söyler, örneğin "Denetlenen: Başlıklar 12, Bağlantılar 88". Sayfanın bir bölümü okunamadıysa puan yerine uyarı verilir; bu durumda yeniden tarayın.</li>
 <li>Pencereyi kapatıp sayfada NVDA+Shift+Page Down ile bulgudan bulguya gezin. NVDA her bulguda sıra numarasını, önem derecesini ve başlığı söyler, ardından öğeyi okur.</li>
 <li>Kayda geçirmek istediğiniz bulguda NVDA+Ctrl+Shift+C ile metni kopyalayıp Jira'ya veya Azure DevOps'a yapıştırın.</li>
 <li>Otomatik denetimin yakalayamadığı bir sorun bulduğunuzda o öğedeyken NVDA+Shift+N ile elle bulgu ekleyin.</li>
@@ -78,7 +78,7 @@
 <p>Sonuç penceresindeki "Elle denetim listesi" düğmesi, otomatik olarak denetlenemeyen 31 WCAG 2.2 A/AA kriterini (kontrast, odak görünürlüğü, altyazı, zaman sınırları, hata önleme…) her biri için "Nasıl test edilir" yönergesiyle sunar. Her madde için Test edilmedi / Geçti / Kaldı / Uygulanamaz seçip not ekleyebilirsiniz. Kalan maddeler otomatik olarak bulguya dönüşür ve CSV'ye, kayıt metnine girer; tüm sonuçlar HTML raporda sayfa bazında tablo olarak yer alır. Raporun sonundaki "Elle kontrol edilmesi gerekenler" bölümünde yalnızca hiç test edilmemiş maddeler listelenir.</p>
 
 <h2>Erişilebilirlik puanı</h2>
-<p>Her taramada sayfa için 0-100 arası bir puan hesaplanır ve önceki taramanın puanıyla birlikte söylenir. Her sorun önem derecesine göre puanı düşürür (kritik 8, ciddi 4, orta 1,5, düşük 0,5), tekrar eden örnekler biraz daha düşürür. Puan ilerlemeyi izlemeye yarar; WCAG uyumluluğunun ölçüsü değildir.</p>
+<p>Her taramada sayfa için 0-100 arası bir puan hesaplanır ve önceki taramanın puanıyla birlikte söylenir. Her sorun önem derecesine göre puanı düşürür (kritik 8, ciddi 4, orta 1,5, düşük 0,5), tekrar eden örnekler biraz daha düşürür. Bir öğenin düzeltilmesi puanı hiçbir zaman düşürmez. Puan ilerlemeyi izlemeye yarar; WCAG uyumluluğunun ölçüsü değildir.</p>
 
 <h2>Canlı izleme</h2>
 <p>NVDA+Shift+M ile açılır. Açıkken sayfayı her zamanki gibi kullanırsınız; eklenti Enter, Boşluk, Escape, Tab ve ok tuşlarını engellemeden izler; Enter ve Boşluk için belirlenen süre (varsayılan 3 saniye) sonunda sayfayı tuşa basmadan önceki hâliyle karşılaştırır:</p>
@@ -128,7 +128,7 @@
 </table>
 
 <h2>Önceki taramayla karşılaştırma</h2>
-<p>Her adresin son taraması bilgisayarınızda saklanır. Aynı sayfayı yeniden taradığınızda (başka bir gün de olsa) bulgular "Yeni" veya "Önceki taramada da vardı" olarak işaretlenir; artık bulunamayanlar "Düzelenler" olarak listelenir.</p>
+<p>Her adresin son taraması bilgisayarınızda saklanır. Aynı sayfayı yeniden taradığınızda (başka bir gün de olsa) bulgular "Yeni" veya "Önceki taramada da vardı" olarak işaretlenir; artık bulunamayanlar "Düzelenler" olarak listelenir. Bir sorun öğelerin yalnızca bir kısmında düzeldiyse "3 öğenin 2 tanesinde düzeldi" biçiminde listelenir, kalanlar bulgularda durur. Sınıf adı veya üstündeki başlık değişse de öğeler tanınır.</p>
 
 <h2>Ayarlar</h2>
 <p>NVDA menüsü, Tercihler, Ayarlar, "Erişilebilirlik Denetçisi" kategorisinde:</p>
