@@ -10,7 +10,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 SUITES = [
 	["test_v4.py", "tr"], ["test_v4.py", "en"], ["test_walk.py"], ["test_widgets.py", "tr"],
-	["test_live.py"], ["test_live2.py"], ["test_compare.py"],
+	["test_live.py"], ["test_live2.py"], ["test_compare.py"], ["test_gestures.py"],
 ]
 
 

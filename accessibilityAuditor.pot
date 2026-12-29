@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: accessibilityAuditor 1.0.1\n"
+"Project-Id-Version: accessibilityAuditor 1.0.2\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 
 msgid "Accessibility Auditor"
@@ -52,14 +52,14 @@ msgstr ""
 
 msgid ""
 "No page has been audited in this session yet; a new session starts "
-"automatically when NVDA starts. Press NVDA+Shift+A to audit the current "
-"page."
+"automatically when NVDA starts. Press NVDA+Control+Shift+A to audit the "
+"current page."
 msgstr ""
 
 msgid "This page was closed or reloaded. Audit it again to go to elements."
 msgstr ""
 
-msgid "No audit results for this page. Press NVDA+Shift+A to audit."
+msgid "No audit results for this page. Press NVDA+Control+Shift+A to audit."
 msgstr ""
 
 msgid "No findings on this page."
@@ -83,7 +83,7 @@ msgid "An error occurred while scanning. See the NVDA log for details."
 msgstr ""
 
 msgid ""
-"NVDA+Shift+Page Down moves to the findings; NVDA+Control+Shift+A opens the "
+"NVDA+Control+Shift+N moves to the findings; NVDA+Control+Shift+R opens the "
 "results."
 msgstr ""
 
@@ -97,7 +97,7 @@ msgid "Live monitoring off. {count} findings recorded in this session."
 msgstr ""
 
 msgid ""
-"Press NVDA+Control+Shift+A to review them; choose the Live monitoring filter"
+"Press NVDA+Control+Shift+R to review them; choose the Live monitoring filter"
 " to see only these."
 msgstr ""
 

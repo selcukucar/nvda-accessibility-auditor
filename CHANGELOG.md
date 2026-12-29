@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.2 (December 2026)
+
+- New default gestures. Five of the previous ones (NVDA+Shift+A, N, M, Page Up and Page Down) replaced NVDA's own commands in the laptop keyboard layout. All commands now use NVDA+Control+Shift with a letter that NVDA 2026.3.3 does not use in either layout:
+  - NVDA+Control+Shift+A: audit the page (was NVDA+Shift+A)
+  - NVDA+Control+Shift+R: reopen the results dialog (was NVDA+Control+Shift+A)
+  - NVDA+Control+Shift+N / P: next / previous finding (was NVDA+Shift+Page Down / Page Up)
+  - NVDA+Control+Shift+F: add a finding manually (was NVDA+Shift+N)
+  - NVDA+Control+Shift+C: copy the finding as ticket text (unchanged)
+  - NVDA+Control+Shift+L: live monitoring on or off (was NVDA+Shift+M)
+- Gestures you assigned yourself in the Input gestures dialog are kept.
+
 ## 1.0.1 (December 2026)
 
 - Page language: pages in Spanish, French, German and other languages are no longer reported as Turkish. Only text that is clearly Turkish or English is compared with the declared language.

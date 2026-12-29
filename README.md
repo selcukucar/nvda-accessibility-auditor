@@ -3,7 +3,7 @@
 An NVDA add-on that audits web pages using the accessibility information NVDA actually receives from the browser, so the results show what a screen reader user will really hear.
 
 - Lists issues with WCAG 2.2 success criterion, severity, location, code locator (tag, id, class) and a suggested fix.
-- Move between issues on the page with NVDA+Shift+Page Down / Page Up, copy any issue as ticket text for Jira or Azure DevOps.
+- Move between issues on the page with NVDA+Ctrl+Shift+N / P, copy any issue as ticket text for Jira or Azure DevOps.
 - Live monitoring records keyboard problems while you use the page: keys with no effect, focus lost or moved to invisible elements, keyboard traps, Escape not closing dialogs, arrow keys not working in widgets, show/hide buttons without state, unlinked error messages.
 - Inventory of all headings, landmarks, links, buttons, form fields, images, tables, frames, widgets and custom clickable elements.
 - Compares each scan with the previous one (new / still present / fixed), accessibility score, guided manual checklist for 31 WCAG criteria that cannot be checked automatically.
@@ -16,12 +16,12 @@ Tested with Microsoft Edge, Google Chrome and Mozilla Firefox. Available in Engl
 
 | Gesture | Action |
 |---|---|
-| NVDA+Shift+A | Audit the page and open the results dialog |
-| NVDA+Ctrl+Shift+A | Reopen the results dialog |
-| NVDA+Shift+Page Down / Page Up | Next / previous finding on the page |
-| NVDA+Shift+N | Add a finding manually for the current element |
+| NVDA+Ctrl+Shift+A | Audit the page and open the results dialog |
+| NVDA+Ctrl+Shift+R | Reopen the results dialog |
+| NVDA+Ctrl+Shift+N / P | Next / previous finding on the page |
+| NVDA+Ctrl+Shift+F | Add a finding manually for the current element |
 | NVDA+Ctrl+Shift+C | Copy the last visited finding as ticket text |
-| NVDA+Shift+M | Turn live monitoring on or off |
+| NVDA+Ctrl+Shift+L | Turn live monitoring on or off |
 
 The full user guide is in [addon/doc/en/readme.html](addon/doc/en/readme.html) (Turkish: [addon/doc/tr/readme.html](addon/doc/tr/readme.html)) and is available from NVDA's Add-on Store after installation.
 

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><title>Erişilebilirlik Denetçisi</title></head>
 <body>
-<h1>Erişilebilirlik Denetçisi 1.0.1</h1>
+<h1>Erişilebilirlik Denetçisi 1.0.2</h1>
 <p>Yazar: Selçuk Uçar &lt;info@selcukucar.com&gt;</p>
 <p>Web sayfalarını, NVDA'nın tarayıcıdan gerçekte aldığı erişilebilirlik bilgisine göre denetler. Sorunları WCAG başarı kriteri, önem derecesi, konum, koddaki yer ve çözüm önerisiyle listeler. Sayfadaki tüm öğelerin envanterini çıkarır, önceki taramalarla karşılaştırır, HTML rapor, CSV ve kayıt sistemine yapıştırılmaya hazır metin üretir. Tüm veriler bilgisayarınızda kurallarla işlenir; hiçbir yapay zekâ hizmeti kullanılmaz ve hiçbir şey dışarı gönderilmez. Bu yüzden aynı sayfa her taramada aynı sonucu verir.</p>
 
@@ -10,22 +10,22 @@
 <table>
 <thead><tr><th scope="col">Kısayol</th><th scope="col">İşlev</th></tr></thead>
 <tbody>
-<tr><td>NVDA+Shift+A</td><td>Sayfayı tara ve sonuç penceresini aç</td></tr>
-<tr><td>NVDA+Ctrl+Shift+A</td><td>Sonuç penceresini yeniden aç (son seçim korunur)</td></tr>
-<tr><td>NVDA+Shift+Page Down</td><td>Sayfada sonraki bulguya git</td></tr>
-<tr><td>NVDA+Shift+Page Up</td><td>Sayfada önceki bulguya git</td></tr>
-<tr><td>NVDA+Shift+N</td><td>Bulunduğunuz öğe için elle bulgu ekle</td></tr>
+<tr><td>NVDA+Ctrl+Shift+A</td><td>Sayfayı tara ve sonuç penceresini aç</td></tr>
+<tr><td>NVDA+Ctrl+Shift+R</td><td>Sonuç penceresini yeniden aç (son seçim korunur)</td></tr>
+<tr><td>NVDA+Ctrl+Shift+N</td><td>Sayfada sonraki bulguya git</td></tr>
+<tr><td>NVDA+Ctrl+Shift+P</td><td>Sayfada önceki bulguya git</td></tr>
+<tr><td>NVDA+Ctrl+Shift+F</td><td>Bulunduğunuz öğe için elle bulgu ekle</td></tr>
 <tr><td>NVDA+Ctrl+Shift+C</td><td>Son gidilen bulguyu kayıt metni olarak panoya kopyala</td></tr>
-<tr><td>NVDA+Shift+M</td><td>Canlı izlemeyi aç veya kapat</td></tr>
+<tr><td>NVDA+Ctrl+Shift+L</td><td>Canlı izlemeyi aç veya kapat</td></tr>
 </tbody>
 </table>
 
 <h2>Önerilen iş akışı</h2>
 <ol>
-<li>Sayfada NVDA+Shift+A ile tarayın. NVDA özeti okur ve sonuç penceresi açılır. Sorun bulunmadıysa özet neyin denetlendiğini söyler, örneğin "Denetlenen: Başlıklar 12, Bağlantılar 88". Sayfanın bir bölümü okunamadıysa puan yerine uyarı verilir; bu durumda yeniden tarayın.</li>
-<li>Pencereyi kapatıp sayfada NVDA+Shift+Page Down ile bulgudan bulguya gezin. NVDA her bulguda sıra numarasını, önem derecesini ve başlığı söyler, ardından öğeyi okur.</li>
+<li>Sayfada NVDA+Ctrl+Shift+A ile tarayın. NVDA özeti okur ve sonuç penceresi açılır. Sorun bulunmadıysa özet neyin denetlendiğini söyler, örneğin "Denetlenen: Başlıklar 12, Bağlantılar 88". Sayfanın bir bölümü okunamadıysa puan yerine uyarı verilir; bu durumda yeniden tarayın.</li>
+<li>Pencereyi kapatıp sayfada NVDA+Ctrl+Shift+N ile bulgudan bulguya gezin. NVDA her bulguda sıra numarasını, önem derecesini ve başlığı söyler, ardından öğeyi okur.</li>
 <li>Kayda geçirmek istediğiniz bulguda NVDA+Ctrl+Shift+C ile metni kopyalayıp Jira'ya veya Azure DevOps'a yapıştırın.</li>
-<li>Otomatik denetimin yakalayamadığı bir sorun bulduğunuzda o öğedeyken NVDA+Shift+N ile elle bulgu ekleyin.</li>
+<li>Otomatik denetimin yakalayamadığı bir sorun bulduğunuzda o öğedeyken NVDA+Ctrl+Shift+F ile elle bulgu ekleyin.</li>
 <li>Görünüm listesinden "Görseller", "Butonlar", "Bağlantılar" gibi envanterleri açıp adların amacı gerçekten anlatıp anlatmadığını değerlendirin.</li>
 <li>Akıştaki diğer sayfaları da tarayın; hepsi aynı oturumda toplanır. Sonunda HTML rapor veya CSV alın.</li>
 </ol>
@@ -35,7 +35,7 @@
 <li><strong>Sayfa:</strong> Oturumdaki sayfalar arasında geçiş.</li>
 <li><strong>Görünüm:</strong> "Bulgular" ya da öğe envanterleri: Başlıklar, Bölgeler, Bağlantılar, Butonlar, Form alanları, Görseller, Tablolar, Çerçeveler, Bileşenler (kaydırıcılar, sekmeler, ağaçlar, iletişim kutuları, seçenek düğmeleri), Rolü olmayan tıklanabilir öğeler. Envanterde her öğe adıyla ve varsa sorunuyla listelenir.</li>
 <li><strong>Filtre:</strong> Önem derecesi, elle eklenenler, canlı izleme, yeni bulgular veya düzelenler.</li>
-<li><strong>Öğeye git (Enter):</strong> Pencere gizlenir, öğeye gidilir. NVDA+Ctrl+Shift+A ile aynı seçimle geri gelir.</li>
+<li><strong>Öğeye git (Enter):</strong> Pencere gizlenir, öğeye gidilir. NVDA+Ctrl+Shift+R ile aynı seçimle geri gelir.</li>
 <li><strong>Panoya kopyala:</strong> Bulguyu (veya envanterdeki öğeyi) kayıt metni olarak kopyalar.</li>
 <li><strong>Yoksay:</strong> Yanlış pozitifleri işaretler; karar site bazında saklanır ve rapora girmez. Yoksayılanlar "Yoksayılanları göster" ile yeniden listelenebilir.</li>
 <li><strong>Sil:</strong> Elle eklenen bulguyu siler.</li>
@@ -81,7 +81,7 @@
 <p>Her taramada sayfa için 0-100 arası bir puan hesaplanır ve önceki taramanın puanıyla birlikte söylenir. Her sorun önem derecesine göre puanı düşürür (kritik 8, ciddi 4, orta 1,5, düşük 0,5), tekrar eden örnekler biraz daha düşürür. Bir öğenin düzeltilmesi puanı hiçbir zaman düşürmez. Puan ilerlemeyi izlemeye yarar; WCAG uyumluluğunun ölçüsü değildir.</p>
 
 <h2>Canlı izleme</h2>
-<p>NVDA+Shift+M ile açılır. Açıkken sayfayı her zamanki gibi kullanırsınız; eklenti Enter, Boşluk, Escape, Tab ve ok tuşlarını engellemeden izler; Enter ve Boşluk için belirlenen süre (varsayılan 3 saniye) sonunda sayfayı tuşa basmadan önceki hâliyle karşılaştırır:</p>
+<p>NVDA+Ctrl+Shift+L ile açılır. Açıkken sayfayı her zamanki gibi kullanırsınız; eklenti Enter, Boşluk, Escape, Tab ve ok tuşlarını engellemeden izler; Enter ve Boşluk için belirlenen süre (varsayılan 3 saniye) sonunda sayfayı tuşa basmadan önceki hâliyle karşılaştırır:</p>
 <ul>
 <li><strong>Tuş etkisiz kaldı:</strong> Bir alanda, butonda veya bağlantıda Enter ya da Boşluk'a basıldı ama sayfa, içerik, odak veya öğenin durumu değişmedi. Örneğin bir arama alanına yazıp Enter'a bastığınızda hiçbir şey olmaması.</li>
 <li><strong>Odak kayboldu:</strong> Bir işlemden sonra odak sayfanın kendisine düştü.</li>
@@ -98,11 +98,11 @@
 <li><strong>Hata mesajı alana bağlanmamış:</strong> Gönderimden sonra geçersiz olarak işaretlenen bir alanın bağlı bir hata açıklaması yok (3.3.1, 4.1.3).</li>
 </ul>
 <p>Bulgu kaydedildiğinde kısa bir bip sesi duyulur ve NVDA bulguyu söyler. Bu bulgular sonuç penceresinde "[Canlı]" olarak görünür, "Canlı izleme" filtresiyle listelenebilir, rapora ve CSV'ye girer. Bekleme süresi ayarlardan değiştirilebilir. Yavaş çalışan işlemlerde süreyi artırın.</p>
-<p>Canlı izleme bulguları, taramadaki bulgularla aynı oturuma eklenir: NVDA+Ctrl+Shift+A ile sonuç penceresini açıp Filtre'den "Canlı izleme"yi seçerek inceleyebilirsiniz. Her taramadan sonra, canlı izleme kapanırken ve NVDA kapanırken, oturumda kaydedilmemiş bulgular varsa oturum raporu otomatik olarak rapor klasöründeki "Otomatik" alt klasörüne kaydedilir. Her oturum için tek bir dosya tutulur ve güncellenir; "Yeni oturum" yeni bir dosya başlatır (ayarlardan kapatılabilir).</p>
+<p>Canlı izleme bulguları, taramadaki bulgularla aynı oturuma eklenir: NVDA+Ctrl+Shift+R ile sonuç penceresini açıp Filtre'den "Canlı izleme"yi seçerek inceleyebilirsiniz. Her taramadan sonra, canlı izleme kapanırken ve NVDA kapanırken, oturumda kaydedilmemiş bulgular varsa oturum raporu otomatik olarak rapor klasöründeki "Otomatik" alt klasörüne kaydedilir. Her oturum için tek bir dosya tutulur ve güncellenir; "Yeni oturum" yeni bir dosya başlatır (ayarlardan kapatılabilir).</p>
 
 <p><strong>Sınırlama:</strong> Tarayıcılar tabindex değerlerini NVDA'ya iletmez ve NVDA tarama kipinde Tab'ı okuma imlecinin bulunduğu yerden başlatır. Bu yüzden pozitif tabindex değerlerinden kaynaklanan yanlış sekme sırası çoğu zaman hem NVDA kullanıcılarına hem eklentiye görünmez; nasıl test edileceği elle denetim listesindeki 2.4.3 maddesinde anlatılır.</p>
 <h2>Denetim türlerine göre kapsam</h2>
-<p>Eklentinin her denetim türü için neyi kontrol ettiği. "Tarama" NVDA+Shift+A, "Canlı" canlı izleme (NVDA+Shift+M) demektir. "Elle" sütunundakiler elle denetim listesindedir.</p>
+<p>Eklentinin her denetim türü için neyi kontrol ettiği. "Tarama" NVDA+Ctrl+Shift+A, "Canlı" canlı izleme (NVDA+Ctrl+Shift+L) demektir. "Elle" sütunundakiler elle denetim listesindedir.</p>
 <table border="1">
 <tr><th scope="col">Denetim</th><th scope="col">Tarama</th><th scope="col">Canlı</th><th scope="col">Elle</th></tr>
 <tr><td>Düğmeler ve bağlantılar</td><td>Ad, belirsiz ad, görünen metnin adda olması, düğme gibi kullanılan bağlantılar</td><td>Enter/Boşluk etkisiz, odak kaybı</td><td>Hedef boyutu</td></tr>

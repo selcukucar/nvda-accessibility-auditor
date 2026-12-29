@@ -4,13 +4,13 @@
 # Released under the GNU General Public License version 2.
 #
 # Default gestures (can be changed under Input gestures > Accessibility Auditor):
-#   NVDA+Shift+A            Audit the current page
-#   NVDA+Ctrl+Shift+A       Reopen the results dialog
-#   NVDA+Shift+Page Down    Go to the next finding on the page
-#   NVDA+Shift+Page Up      Go to the previous finding on the page
-#   NVDA+Shift+N            Add a finding manually for the current element
-#   NVDA+Ctrl+Shift+C       Copy the last visited finding as ticket text
-#   NVDA+Shift+M            Turn live monitoring on or off
+#   NVDA+Ctrl+Shift+A      Audit the current page
+#   NVDA+Ctrl+Shift+R      Reopen the results dialog
+#   NVDA+Ctrl+Shift+N      Go to the next finding on the page
+#   NVDA+Ctrl+Shift+P      Go to the previous finding on the page
+#   NVDA+Ctrl+Shift+F      Add a finding manually for the current element
+#   NVDA+Ctrl+Shift+C      Copy the last visited finding as ticket text
+#   NVDA+Ctrl+Shift+L      Turn live monitoring on or off
 
 import datetime
 import os
@@ -183,7 +183,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		# Translators: description of a command in the Input gestures dialog.
 		description=_("Audits the accessibility of the current web page and shows the results"),
 		category=CATEGORY,
-		gesture="kb:NVDA+shift+a",
+		gesture="kb:NVDA+control+shift+a",
 	)
 	def script_auditPage(self, gesture):
 		if self._disabled:
@@ -251,20 +251,20 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			self.showResults(selectPage=pr, keepSelection=False, showFindings=True)
 		else:
 			# Translators: hint spoken after a scan when the results window is not opened automatically.
-			ui.message(msg + " " + _("NVDA+Shift+Page Down moves to the findings; NVDA+Control+Shift+A opens the results."))
+			ui.message(msg + " " + _("NVDA+Control+Shift+N moves to the findings; NVDA+Control+Shift+R opens the results."))
 			if self.dialog:
 				wx.CallAfter(self.dialog.refresh, pr, False)
 
 	@script(
 		description=_("Reopens the accessibility audit results dialog"),
 		category=CATEGORY,
-		gesture="kb:NVDA+control+shift+a",
+		gesture="kb:NVDA+control+shift+r",
 	)
 	def script_showResults(self, gesture):
 		if self._disabled:
 			return
 		if not self.session.pages:
-			ui.message(_("No page has been audited in this session yet; a new session starts automatically when NVDA starts. Press NVDA+Shift+A to audit the current page."))
+			ui.message(_("No page has been audited in this session yet; a new session starts automatically when NVDA starts. Press NVDA+Control+Shift+A to audit the current page."))
 			return
 		ti = _browseDoc(api.getFocusObject())
 		pr = self.session._find(ti=ti, url=collector.pageIdentity(ti)[1]) if ti else None
@@ -328,7 +328,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			return
 		pr = self._navPage()
 		if pr is None:
-			ui.message(_("No audit results for this page. Press NVDA+Shift+A to audit."))
+			ui.message(_("No audit results for this page. Press NVDA+Control+Shift+A to audit."))
 			return
 		active = pr.active
 		if not active:
@@ -352,7 +352,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 	@script(
 		description=_("Moves to the next accessibility finding on the page"),
 		category=CATEGORY,
-		gesture="kb:NVDA+shift+pageDown",
+		gesture="kb:NVDA+control+shift+n",
 	)
 	def script_nextFinding(self, gesture):
 		self._step(1)
@@ -360,7 +360,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 	@script(
 		description=_("Moves to the previous accessibility finding on the page"),
 		category=CATEGORY,
-		gesture="kb:NVDA+shift+pageUp",
+		gesture="kb:NVDA+control+shift+p",
 	)
 	def script_previousFinding(self, gesture):
 		self._step(-1)
@@ -376,7 +376,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 	@script(
 		description=_("Turns live monitoring on or off: records keys without effect, focus problems, keyboard traps and unlinked form errors"),
 		category=CATEGORY,
-		gesture="kb:NVDA+shift+m",
+		gesture="kb:NVDA+control+shift+l",
 	)
 	def script_toggleLiveMonitoring(self, gesture):
 		if self._disabled:
@@ -389,7 +389,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			msg = _("Live monitoring off. {count} findings recorded in this session.").format(count=count)
 			if count:
 				# Translators: hint after turning off live monitoring.
-				msg += " " + _("Press NVDA+Control+Shift+A to review them; choose the Live monitoring filter to see only these.")
+				msg += " " + _("Press NVDA+Control+Shift+R to review them; choose the Live monitoring filter to see only these.")
 			if self.autoSave(announce=False):
 				# Translators: announced when the report was saved automatically.
 				msg += " " + _("The session report was saved automatically in the Auto-saved folder.")
@@ -411,7 +411,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 	@script(
 		description=_("Adds an accessibility finding manually for the current element"),
 		category=CATEGORY,
-		gesture="kb:NVDA+shift+n",
+		gesture="kb:NVDA+control+shift+f",
 	)
 	def script_addManualFinding(self, gesture):
 		if self._disabled:
